@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stup - Python Bots, Scrapers & Real-Time Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#090E18;
+    --bg-2:#0B1220;
+    --surface:#101A2C;
+    --surface-2:#16223A;
+    --ink:#E8EEF7;
+    --muted:#8493AE;
+    --faint:#566178;
+    --signal:#FFB020;
+    --signal-soft:rgba(255,176,32,.12);
+    --trace:#45D6C6;
+    --line:rgba(122,142,178,.14);
+    --line-2:rgba(122,142,178,.26);
+    --display:"Chakra Petch",sans-serif;
+    --body:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--signal);color:#0B1220}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;
+        border-bottom:1px solid var(--line);overflow:hidden}
+  #scope{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 15% 40%,transparent 30%,var(--bg) 82%),
+               linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+
+  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--signal);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--signal);display:inline-block}
+
+  .hero h1{font-family:var(--display);font-weight:700;
+    font-size:clamp(2.7rem,8.5vw,5.6rem);line-height:.98;letter-spacing:-.01em;
+    margin:22px 0 20px;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--signal)}
+  .lede{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:44ch}
+
+  .readout{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 22px;
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--faint)}
+  .readout .live{color:var(--trace);display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--trace);
+    box-shadow:0 0 0 0 rgba(69,214,198,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(69,214,198,.5)}
+    70%{box-shadow:0 0 0 9px rgba(69,214,198,0)}100%{box-shadow:0 0 0 0 rgba(69,214,198,0)}}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:96px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;
+    gap:20px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-weight:600;
+    font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.01em}
+  .sec-head .count{font-family:var(--mono);font-size:.8rem;color:var(--faint);
+    letter-spacing:.1em}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:flex;flex-direction:column;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .proj{background:var(--surface);display:grid;grid-template-columns:210px 1fr;
+    gap:32px;padding:34px 32px;position:relative;
+    transition:background .3s ease}
+  .proj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+    background:var(--signal);transform:scaleY(0);transform-origin:top;
+    transition:transform .35s ease}
+  .proj:hover{background:var(--surface-2)}
+  .proj:hover::before{transform:scaleY(1)}
+
+  .proj-meta{display:flex;flex-direction:column;gap:14px}
+  .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--signal);
+    border:1px solid var(--line-2);border-radius:100px;padding:6px 14px;
+    align-self:start;white-space:nowrap}
+  .mini-wave{width:100%;height:38px;color:var(--trace);opacity:.7}
+
+  .proj h3{font-family:var(--display);font-weight:600;font-size:1.4rem;
+    line-height:1.15;margin-bottom:12px}
+  .proj p{color:var(--muted);font-size:1rem;margin-bottom:18px;max-width:58ch}
+  .demonstrates{font-size:.92rem;color:var(--ink);display:flex;gap:12px;
+    padding-top:16px;border-top:1px solid var(--line)}
+  .demonstrates .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint);white-space:nowrap;padding-top:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-family:var(--mono);font-size:.74rem;color:var(--muted);
+    background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:4px 10px}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .spec{background:var(--surface);padding:28px 26px}
+  .spec .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:16px}
+  .spec ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .spec li{color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:10px}
+  .spec li::before{content:"";width:5px;height:5px;background:var(--trace);
+    border-radius:50%;flex-shrink:0}
+
+  /* ---------- CONTACT ---------- */
+  .contact{border-top:1px solid var(--line);text-align:center;padding:110px 0 96px}
+  .contact h2{font-family:var(--display);font-weight:700;
+    font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em;margin-bottom:18px}
+  .contact p{color:var(--muted);max-width:42ch;margin:0 auto 34px}
+  .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:.85rem;letter-spacing:.06em;
+    padding:14px 26px;border-radius:8px;transition:all .25s ease;border:1px solid transparent}
+  .btn.primary{background:var(--signal);color:#0B1220;font-weight:600}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--signal)}
+  .btn.ghost{border-color:var(--line-2);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--signal);color:var(--signal)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;
+    font-family:var(--mono);font-size:.76rem;color:var(--faint);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:720px){
+    .proj{grid-template-columns:1fr;gap:20px;padding:28px 22px}
+    .mini-wave{display:none}
+    .demonstrates{flex-direction:column;gap:6px}
+    section{padding:72px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <canvas id="scope" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">RF Engineering Student · Freelance Developer</div>
+    <h1>Bots, scrapers &amp; <em>real-time</em> automation.</h1>
+    <p class="lede">I build Python tools that talk to live APIs, read the web as it renders, and run on their own - no babysitting.</p>
+    <div class="readout">
+      <span class="live"><span class="dot"></span>AVAILABLE FOR FREELANCE</span>
+      <span>PYTHON</span><span>SELENIUM</span><span>DISCORD.PY</span><span>TWITCH&nbsp;API</span><span>RIOT&nbsp;API</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== PROJECTS ========== -->
+<section id="work" class="wrap">
+  <div class="sec-head">
+    <h2>Selected work</h2>
+    <span class="count">05 PROJECTS</span>
+  </div>
+
+  <div class="projects">
+
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="tag">Real-time API</span>
+        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H30 L38 6 L46 32 L54 19 H74 L82 10 L90 28 L98 19 H160" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Live engagement bot - Twitch × League of Legends</h3>
+        <p>A viewer-facing bot for a live streamer, wired into the Riot Games API. A <strong>!stats</strong> command pulls the streamer's in-game statistics straight into Twitch chat. The bot detects when a match starts, opens a prediction on stream, and settles it automatically when the game ends - with zero manual input.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Multi-API integration, real-time state sync, and fully event-driven automation end to end.</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Twitch API</span><span class="chip">Riot API</span></div>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="tag">Scraping</span>
+        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 30 C20 30 20 8 40 8 C60 8 60 30 80 30 C100 30 100 12 120 12 C140 12 140 26 160 26" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Self-learning quiz bot - real-time scraping</h3>
+        <p>A bot that plays a live online quiz game by reading the page as it renders. It scrapes each question and its image in real time; if it knows the answer it responds, and if it doesn't, it waits for the correct answer and stores it in a database - so it gets sharper every round.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Dynamic-content scraping, database design, and fallback logic that learns from every miss.</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">SQLite</span></div>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="tag">Moderation</span>
+        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H26 V7 H52 V31 H78 V13 H104 V25 H130 V19 H160" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Ticketing &amp; moderation system - Discord bot</h3>
+        <p>A full community-management bot: a ticket system that handles support requests from open to close, plus moderation tools with complete action logging for traceability.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Stateful bot development, permission handling, and structured logging.</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">discord.py</span></div>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="tag">Automation</span>
+        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 26 L36 26 L44 12 L52 26 L96 26 L104 12 L112 26 L160 26" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Live notifications - Discord × Twitch API</h3>
+        <p>Bots linking Discord to the Twitch API: they watch a streamer's status and ping the community the moment they go live.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>API integration, notification automation, and always-on reliability.</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Twitch API</span><span class="chip">discord.py</span></div>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="tag">Build</span>
+        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H40 L48 19 L48 8 H80 L88 19 H120 L128 30 H160" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Discord server architecture for a streamer</h3>
+        <p>End-to-end setup of a community server: channel structure, role hierarchy, and fine-grained permissions.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Delivering a client project start to finish, with structure and organization.</span></div>
+        <div class="chips"><span class="chip">Discord</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills" class="wrap">
+  <div class="sec-head">
+    <h2>Capabilities</h2>
+    <span class="count">SPEC SHEET</span>
+  </div>
+  <div class="skills-grid">
+    <div class="spec reveal">
+      <div class="label">Development</div>
+      <ul><li>Python</li><li>Discord bots (discord.py)</li><li>Twitch bots</li><li>Real-time systems</li></ul>
+    </div>
+    <div class="spec reveal">
+      <div class="label">Data &amp; Scraping</div>
+      <ul><li>Selenium</li><li>Dynamic-content extraction</li><li>SQLite / databases</li><li>Data pipelines</li></ul>
+    </div>
+    <div class="spec reveal">
+      <div class="label">Integrations</div>
+      <ul><li>Twitch API</li><li>Riot Games API</li><li>REST APIs</li><li>Webhooks</li></ul>
+    </div>
+    <div class="spec reveal">
+      <div class="label">Automation</div>
+      <ul><li>Event-driven systems</li><li>Scheduled tasks</li><li>Always-on services</li><li>Self-correcting logic</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Open to work</div>
+    <h2>Let's build the tool<br>you keep meaning to make.</h2>
+    <p>Custom bots, scrapers, and automation - delivered fast, documented, and built to keep running.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:stupzerpl@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/stupzouille" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 stup</span>
+  <span>PYTHON · SCRAPING · REAL-TIME AUTOMATION</span>
+</footer>
+
+<script>
+/* ---- Oscilloscope hero ---- */
+(function(){
+  const c=document.getElementById('scope');if(!c)return;
+  const ctx=c.getContext('2d');
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let w,h,dpr;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    const r=c.getBoundingClientRect();
+    w=c.width=Math.max(1,r.width*dpr);
+    h=c.height=Math.max(1,r.height*dpr);
+  }
+  size();window.addEventListener('resize',size);
+
+  function grid(){
+    ctx.strokeStyle='rgba(122,142,178,0.06)';ctx.lineWidth=1*dpr;
+    const step=46*dpr;
+    for(let x=0;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(let y=0;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  }
+
+  function wave(t){
+    const mid=h*0.5, amp=h*0.16;
+    ctx.beginPath();
+    for(let x=0;x<=w;x+=2*dpr){
+      const u=x/w;
+      // amplitude-modulated carrier - an RF-flavoured trace
+      const carrier=Math.sin(u*Math.PI*2*7 + t*1.6);
+      const envelope=0.55+0.45*Math.sin(u*Math.PI*2*1.3 - t*0.7);
+      const drift=Math.sin(u*Math.PI*2*2.2 + t*0.9)*0.25;
+      const y=mid+(carrier*envelope+drift)*amp;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='#FFB020';
+    ctx.lineWidth=2*dpr;
+    ctx.shadowColor='rgba(255,176,32,0.5)';
+    ctx.shadowBlur=14*dpr;
+    ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+
+  function frame(ms){
+    ctx.clearRect(0,0,w,h);
+    grid();
+    wave(ms*0.001);
+    requestAnimationFrame(frame);
+  }
+  if(reduce){ctx.clearRect(0,0,w,h);grid();wave(0.6);}
+  else requestAnimationFrame(frame);
+})();
+
+/* ---- Scroll reveal ---- */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver((ent)=>{
+    ent.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
