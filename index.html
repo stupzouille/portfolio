@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>stup - Python Bots, Scrapers & Real-Time Automation</title>
+<title>stup -Python & JavaScript Bots, Scrapers & Real-Time Automation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -108,6 +108,36 @@
   .chip{font-family:var(--mono);font-size:.74rem;color:var(--muted);
     background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:4px 10px}
 
+  /* ---------- ABOUT (expandable) ---------- */
+  .about{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .about>summary{cursor:pointer;list-style:none;font-family:var(--mono);
+    font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);
+    display:flex;align-items:center;gap:10px;user-select:none;width:fit-content}
+  .about>summary::-webkit-details-marker{display:none}
+  .about>summary::before{content:"+";font-size:1.05rem;line-height:1;color:var(--signal)}
+  .about[open]>summary::before{content:"\2013"}
+  .about>summary:hover{color:var(--trace)}
+  .about>summary:hover::before{color:var(--trace)}
+  .about-body{margin-top:24px;display:flex;flex-direction:column;gap:26px}
+  .about-body>p{color:var(--muted);font-size:.96rem;max-width:62ch;margin:0}
+  .about-block .label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+  .feat{display:grid;grid-template-columns:170px 1fr;gap:2px 22px;
+    padding:12px 0;border-top:1px solid var(--line)}
+  .feat:first-of-type{border-top:none;padding-top:0}
+  .feat .fname{font-family:var(--display);font-weight:600;font-size:.98rem;color:var(--ink)}
+  .feat .fdesc{color:var(--muted);font-size:.92rem}
+  .about .chips{margin-top:0}
+  .about-link{font-family:var(--mono);font-size:.8rem;color:var(--trace);
+    display:inline-flex;align-items:center;gap:8px;width:fit-content;transition:color .2s ease}
+  .about-link:hover{color:var(--signal)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .shots a{display:block;line-height:0}
+  .shots img{width:100%;height:auto;display:block;border:1px solid var(--line-2);
+    border-radius:8px;background:var(--bg-2);transition:border-color .25s ease}
+  .shots a:hover img{border-color:var(--signal)}
+  @media(max-width:720px){.feat{grid-template-columns:1fr;gap:4px}}
+
   /* ---------- SKILLS ---------- */
   .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
     gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -161,10 +191,10 @@
   <div class="wrap">
     <div class="eyebrow">RF Engineering Student · Freelance Developer</div>
     <h1>Bots, scrapers &amp; <em>real-time</em> automation.</h1>
-    <p class="lede">I build Python tools that talk to live APIs, read the web as it renders, and run on their own - no babysitting.</p>
+    <p class="lede">I build Python &amp; JavaScript tools that talk to live APIs, read the web as it renders, and run on their own -no babysitting.</p>
     <div class="readout">
       <span class="live"><span class="dot"></span>AVAILABLE FOR FREELANCE</span>
-      <span>PYTHON</span><span>SELENIUM</span><span>DISCORD.PY</span><span>TWITCH&nbsp;API</span><span>RIOT&nbsp;API</span>
+      <span>PYTHON</span><span>JAVASCRIPT</span><span>SELENIUM</span><span>DISCORD.JS</span><span>TWITCH&nbsp;API</span><span>RIOT&nbsp;API</span>
     </div>
   </div>
 </header>
@@ -184,10 +214,44 @@
         <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H30 L38 6 L46 32 L54 19 H74 L82 10 L90 28 L98 19 H160" stroke="currentColor" stroke-width="1.5"/></svg>
       </div>
       <div class="proj-body">
-        <h3>Live engagement bot - Twitch × League of Legends</h3>
-        <p>A viewer-facing bot for a live streamer, wired into the Riot Games API. A <strong>!stats</strong> command pulls the streamer's in-game statistics straight into Twitch chat. The bot detects when a match starts, opens a prediction on stream, and settles it automatically when the game ends - with zero manual input.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Multi-API integration, real-time state sync, and fully event-driven automation end to end.</span></div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Twitch API</span><span class="chip">Riot API</span></div>
+        <h3>Live engagement bot -Twitch × League of Legends</h3>
+        <p>A Twitch chat bot for a live streamer, wired into both the Riot Games and Twitch APIs. Commands like <strong>!stats</strong> and <strong>!KDA</strong> surface the streamer's live in-game numbers straight into chat. With <strong>!predi on</strong>, the bot polls every 15 seconds to detect when a match starts, automatically opens a Twitch prediction, then reads the match result at the end to settle it -with zero manual input.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Multi-API integration (Riot + Twitch), real-time game-state polling, and fully automated event-driven predictions.</span></div>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Twitch API</span><span class="chip">Riot API</span></div>
+
+        <details class="about">
+          <summary>About this project</summary>
+          <div class="about-body">
+            <p>A viewer-engagement bot built for a League of Legends streamer. It connects the streamer's live game data to their Twitch channel, turning every match into interactive content for the chat -live stats on demand and predictions that open and settle themselves.</p>
+
+            <div class="about-block">
+              <div class="label">Features</div>
+              <div class="feat"><span class="fname">Live stats</span><span class="fdesc">!stats and !KDA commands pull the streamer's current in-game numbers into Twitch chat on demand.</span></div>
+              <div class="feat"><span class="fname">Auto predictions</span><span class="fdesc">!predi on enables a loop that checks every 15 seconds whether the streamer is in a game, opens a Twitch prediction when a match starts, and closes it automatically on the result at the end.</span></div>
+              <div class="feat"><span class="fname">Game detection</span><span class="fdesc">Match state is detected in real time through the Riot Spectator data running on the streamer's own machine.</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Tech stack</div>
+              <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Twitch API</span><span class="chip">Riot API</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Highlights</div>
+              <p>Coordinating two live APIs, polling game state on a timer, and driving a complete open → detect → settle prediction cycle with no manual intervention.</p>
+            </div>
+
+            <!-- SCREENSHOTS: 
+            <div class="about-block">
+              <div class="label">Screenshots</div>
+              <div class="shots">
+                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
+                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
+              </div>
+            </div>
+            -->
+          </div>
+        </details>
       </div>
     </article>
 
@@ -197,10 +261,44 @@
         <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 30 C20 30 20 8 40 8 C60 8 60 30 80 30 C100 30 100 12 120 12 C140 12 140 26 160 26" stroke="currentColor" stroke-width="1.5"/></svg>
       </div>
       <div class="proj-body">
-        <h3>Self-learning quiz bot - real-time scraping</h3>
-        <p>A bot that plays a live online quiz game by reading the page as it renders. It scrapes each question and its image in real time; if it knows the answer it responds, and if it doesn't, it waits for the correct answer and stores it in a database - so it gets sharper every round.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Dynamic-content scraping, database design, and fallback logic that learns from every miss.</span></div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">SQLite</span></div>
+        <h3>Self-learning quiz bot -JKLM / PopSauce</h3>
+        <p>A desktop-launched bot that plays an online quiz game on its own. Through a small Python interface you enter the room code; the bot then joins in the browser via Selenium, reads each question and image as it renders, and answers automatically. Answers it doesn't know are captured and saved to a JSON file -so it gets sharper every round.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Browser automation, real-time scraping, a persistent JSON knowledge base, and fallback logic that learns from every miss.</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">JSON</span></div>
+
+        <details class="about">
+          <summary>About this project</summary>
+          <div class="about-body">
+            <p>A bot that plays a live browser quiz game autonomously. You launch it from a small desktop interface and enter the room code; from there it drives a real browser session, reading the game in real time and building up its own answer bank as it plays.</p>
+
+            <div class="about-block">
+              <div class="label">Features</div>
+              <div class="feat"><span class="fname">Desktop launcher</span><span class="fdesc">A small Python interface where you paste the room code to start the bot.</span></div>
+              <div class="feat"><span class="fname">Autonomous play</span><span class="fdesc">Joins the game in the browser with Selenium and reads each question and image as the page renders.</span></div>
+              <div class="feat"><span class="fname">Self-learning</span><span class="fdesc">Answers it doesn't know are captured and stored in a JSON file, so accuracy improves the more it plays.</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Tech stack</div>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">JSON</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Highlights</div>
+              <p>Real-time browser scraping paired with a persistent, growing knowledge base -a system that measurably gets better with use.</p>
+            </div>
+
+            <!-- SCREENSHOTS: to add photos, put your image files next to index.html (e.g. in a "screenshots" folder), then uncomment the block below and edit the paths and alt text.
+            <div class="about-block">
+              <div class="label">Screenshots</div>
+              <div class="shots">
+                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
+                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
+              </div>
+            </div>
+            -->
+          </div>
+        </details>
       </div>
     </article>
 
@@ -210,10 +308,50 @@
         <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H26 V7 H52 V31 H78 V13 H104 V25 H130 V19 H160" stroke="currentColor" stroke-width="1.5"/></svg>
       </div>
       <div class="proj-body">
-        <h3>Ticketing &amp; moderation system - Discord bot</h3>
+        <h3>Ticketing &amp; moderation system -Discord bot</h3>
         <p>A full community-management bot: a ticket system that handles support requests from open to close, plus moderation tools with complete action logging for traceability.</p>
         <div class="demonstrates"><span class="k">Demonstrates</span><span>Stateful bot development, permission handling, and structured logging.</span></div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">discord.py</span></div>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">discord.js</span></div>
+
+        <details class="about">
+          <summary>About this project</summary>
+          <div class="about-body">
+            <p>A multi-feature Discord bot built with Node.js and discord.js, running 24/7 for a live streamer's community. It centralizes moderation, member support, live notifications, and interactive engagement into a single service, leaning heavily on Discord's interaction components (buttons, modals, select menus) and two external API integrations.</p>
+
+            <div class="about-block">
+              <div class="label">Features</div>
+              <div class="feat"><span class="fname">Moderation</span><span class="fdesc">Complete suite with time-based sanctions (tempban, tempmute) that auto-expire. Every command is logged to a dedicated channel, and affected members are notified by DM.</span></div>
+              <div class="feat"><span class="fname">Ticket system</span><span class="fdesc">Interactive support built on buttons, modals (modalSubmit), StringSelectMenu and UserSelectMenu -a clean open → handle → close flow, each ticket in its own channel.</span></div>
+              <div class="feat"><span class="fname">LoLdle game</span><span class="fdesc">A daily "guess the champion" game that resets automatically at midnight, with champion selection via a select menu and a built-in stats system.</span></div>
+              <div class="feat"><span class="fname">LoL stats</span><span class="fdesc">Direct Riot Games API integration to fetch player statistics from a League of Legends summoner name on demand.</span></div>
+              <div class="feat"><span class="fname">Twitch alerts</span><span class="fdesc">Twitch API integration that detects when a streamer goes live and notifies the Discord community in real time.</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Tech stack</div>
+              <div class="chips"><span class="chip">Node.js</span><span class="chip">JavaScript</span><span class="chip">discord.js</span><span class="chip">Riot API</span><span class="chip">Twitch API</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Highlights</div>
+              <p>Deep use of discord.js interaction components, time-based automation (scheduled resets and self-expiring sanctions), multi-API integration with real-time data, and a modular architecture separating events, handlers, and features.</p>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Screenshots</div>
+              <div class="shots">
+                <a href="images/tickets.png" target="_blank"><img src="images/tickets.png" alt=""></a>
+                <a href="images/loldle.png" target="_blank"><img src="images/loldle.png" alt=""></a>
+                <a href="images/commandlist.png" target="_blank"><img src="images/commandlist.png" alt=""></a>
+                <a href="images/ban.png" target="_blank"><img src="images/ban.png" alt=""></a>
+                <a href="images/clear.png" target="_blank"><img src="images/clear.png" alt=""></a>
+                <a href="images/modifrole.png" target="_blank"><img src="images/modifrole.png" alt=""></a>
+                <a href="images/userinfo.png" target="_blank"><img src="images/userinfo.png" alt=""></a>
+                <a href="images/welcome.png" target="_blank"><img src="images/welcome.png" alt=""></a>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
 
@@ -223,10 +361,43 @@
         <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 26 L36 26 L44 12 L52 26 L96 26 L104 12 L112 26 L160 26" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </div>
       <div class="proj-body">
-        <h3>Live notifications - Discord × Twitch API</h3>
-        <p>Bots linking Discord to the Twitch API: they watch a streamer's status and ping the community the moment they go live.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>API integration, notification automation, and always-on reliability.</span></div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Twitch API</span><span class="chip">discord.py</span></div>
+        <h3>Live notifications -Discord × Twitch API</h3>
+        <p>A bot that watches a streamer's status through the Twitch API and, the moment they go live, posts a rich embed in a Discord channel and pings the <strong>@notifstream</strong> role -so the community never misses a stream.</p>
+        <div class="demonstrates"><span class="k">Demonstrates</span><span>Twitch API integration, automated notifications, and role-based community alerts.</span></div>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Twitch API</span><span class="chip">discord.js</span></div>
+
+        <details class="about">
+          <summary>About this project</summary>
+          <div class="about-body">
+            <p>A notification bot linking Twitch to Discord. It monitors a streamer's live status and turns each go-live into an instant, formatted alert for the community.</p>
+
+            <div class="about-block">
+              <div class="label">Features</div>
+              <div class="feat"><span class="fname">Live detection</span><span class="fdesc">Tracks the streamer's status through the Twitch API and reacts the moment they go live.</span></div>
+              <div class="feat"><span class="fname">Rich alerts</span><span class="fdesc">Posts a formatted embed in a Discord channel and pings the @notifstream role so subscribers get notified.</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Tech stack</div>
+              <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Twitch API</span><span class="chip">discord.js</span></div>
+            </div>
+
+            <div class="about-block">
+              <div class="label">Highlights</div>
+              <p>A lightweight always-on service bridging two platforms, with role-targeted alerts that reach exactly the members who opted in.</p>
+            </div>
+
+            <!-- SCREENSHOTS: to add photos, put your image files next to index.html (e.g. in a "screenshots" folder), then uncomment the block below and edit the paths and alt text.
+            <div class="about-block">
+              <div class="label">Screenshots</div>
+              <div class="shots">
+                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
+                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
+              </div>
+            </div>
+            -->
+          </div>
+        </details>
       </div>
     </article>
 
@@ -240,6 +411,38 @@
         <p>End-to-end setup of a community server: channel structure, role hierarchy, and fine-grained permissions.</p>
         <div class="demonstrates"><span class="k">Demonstrates</span><span>Delivering a client project start to finish, with structure and organization.</span></div>
         <div class="chips"><span class="chip">Discord</span></div>
+
+        <details class="about">
+          <summary>About this project</summary>
+          <div class="about-body">
+            <p><!-- Write a short description of this project here. --></p>
+
+            <!-- Optional: uncomment and fill in the blocks below for more detail.
+            <div class="about-block">
+              <div class="label">Features</div>
+              <div class="feat"><span class="fname">Feature</span><span class="fdesc">Description</span></div>
+            </div>
+            <div class="about-block">
+              <div class="label">Tech stack</div>
+              <div class="chips"><span class="chip">Tech</span></div>
+            </div>
+            <div class="about-block">
+              <div class="label">Highlights</div>
+              <p>What this project demonstrates.</p>
+            </div>
+            -->
+
+            <!-- SCREENSHOTS: to add photos, put your image files next to index.html (e.g. in a "screenshots" folder), then uncomment the block below and edit the paths and alt text.
+            <div class="about-block">
+              <div class="label">Screenshots</div>
+              <div class="shots">
+                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
+                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
+              </div>
+            </div>
+            -->
+          </div>
+        </details>
       </div>
     </article>
 
@@ -255,11 +458,11 @@
   <div class="skills-grid">
     <div class="spec reveal">
       <div class="label">Development</div>
-      <ul><li>Python</li><li>Discord bots (discord.py)</li><li>Twitch bots</li><li>Real-time systems</li></ul>
+      <ul><li>Python</li><li>JavaScript / Node.js</li><li>Discord bots (discord.js)</li><li>Real-time systems</li></ul>
     </div>
     <div class="spec reveal">
       <div class="label">Data &amp; Scraping</div>
-      <ul><li>Selenium</li><li>Dynamic-content extraction</li><li>SQLite / databases</li><li>Data pipelines</li></ul>
+      <ul><li>Selenium</li><li>Dynamic-content extraction</li><li>JSON / file storage</li><li>Data pipelines</li></ul>
     </div>
     <div class="spec reveal">
       <div class="label">Integrations</div>
@@ -277,7 +480,7 @@
   <div class="wrap">
     <div class="eyebrow" style="justify-content:center">Open to work</div>
     <h2>Let's build the tool<br>you keep meaning to make.</h2>
-    <p>Custom bots, scrapers, and automation - delivered fast, documented, and built to keep running.</p>
+    <p>Custom bots, scrapers, and automation -delivered fast, documented, and built to keep running.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:stupzerpl@gmail.com">Get in touch</a>
       <a class="btn ghost" href="https://github.com/stupzouille" target="_blank" rel="noopener">GitHub</a>
@@ -287,7 +490,7 @@
 
 <footer class="wrap">
   <span>© 2026 stup</span>
-  <span>PYTHON · SCRAPING · REAL-TIME AUTOMATION</span>
+  <span>PYTHON · JAVASCRIPT · REAL-TIME AUTOMATION</span>
 </footer>
 
 <script>
@@ -317,7 +520,7 @@
     ctx.beginPath();
     for(let x=0;x<=w;x+=2*dpr){
       const u=x/w;
-      // amplitude-modulated carrier - an RF-flavoured trace
+      // amplitude-modulated carrier -an RF-flavoured trace
       const carrier=Math.sin(u*Math.PI*2*7 + t*1.6);
       const envelope=0.55+0.45*Math.sin(u*Math.PI*2*1.3 - t*0.7);
       const drift=Math.sin(u*Math.PI*2*2.2 + t*0.9)*0.25;
