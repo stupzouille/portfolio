@@ -1,559 +1,337 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" data-lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>stup -Python & JavaScript Bots, Scrapers & Real-Time Automation</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stup Discord portfolio</title>
+<meta name="claude:search" content="Portfolio of a Discord server and bot developer, in French and English. Shows a mock Discord window with the bot's real panels (tickets, shop purchase log, rules), the systems built for a Minecraft community server, a payment-to-game delivery diagram, League of Legends and Twitch bots with a screenshot carousel, other projects, service offers with starting prices and a contact section. Dark, Discord-like look with purple accents; a freelance services page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#090E18;
-    --bg-2:#0B1220;
-    --surface:#101A2C;
-    --surface-2:#16223A;
-    --ink:#E8EEF7;
-    --muted:#8493AE;
-    --faint:#566178;
-    --signal:#FFB020;
-    --signal-soft:rgba(255,176,32,.12);
-    --trace:#45D6C6;
-    --line:rgba(122,142,178,.14);
-    --line-2:rgba(122,142,178,.26);
-    --display:"Chakra Petch",sans-serif;
-    --body:"IBM Plex Sans",sans-serif;
-    --mono:"IBM Plex Mono",monospace;
-  }
+/* VOICE occasion: a freelance's shop window, confident and precise, no hype
+   IDEA the page behaves like a Discord server: the work is shown as the channels and bot panels it really produces
+   PICTURE a large Discord-style window: channel sidebar + three real bot panels (ticket buttons, shop log, rules)
+   COLOUR night ground #14121c in both themes, panels #1e1b29, Aera violet #9b6bff leading, blurple buttons, green success
+   TYPE Figtree 800 for titles + Figtree text, JetBrains Mono only for order ids and commands
+   LAYOUT title across the top with figures to its right, window full width beneath; phone: title, window (chat only), figures */
+:root{color-scheme:dark;--bg:#14121c;--panel:#1e1b29;--panel2:#262335;--line:#34304a;--ink:#efedf6;--mute:#a9a4bd;--vio:#9b6bff;--blurple:#5865f2;--ok:#3ba55d;--warn:#f0b232}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+[data-lang=fr] .en,[data-lang=en] .fr{display:none}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute);font-size:17px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
+code{background:var(--panel2);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
 
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--body);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--signal);color:#0B1220}
-  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--vio);display:grid;place-items:center}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 12px;min-height:28px;font-weight:600;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--vio);color:#fff}
+.lang button:focus-visible,.btn:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
 
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fig b{display:block;font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1;white-space:nowrap}
+.fig span{color:var(--mute);font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--vio);color:#fff;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:92vh;display:flex;align-items:center;
-        border-bottom:1px solid var(--line);overflow:hidden}
-  #scope{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0}
-  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 90% at 15% 40%,transparent 30%,var(--bg) 82%),
-               linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
-  .hero .wrap{position:relative;z-index:2;width:100%}
+/* Discord-like window */
+.win{display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.side{background:#191724;padding:14px 10px;border-right:1px solid var(--line);font-size:15px}
+.srv{font-weight:800;padding:4px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:10px;display:flex;justify-content:space-between}
+.cat{color:var(--mute);font-size:13px;font-weight:600;padding:12px 8px 4px}
+.ch{display:block;padding:5px 8px;border-radius:6px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch::before{content:"#";margin-right:6px;opacity:.6}
+.ch.v::before{content:"◖";}
+.ch.on{background:var(--panel2);color:var(--ink)}
+.chat{padding:18px clamp(12px,2vw,24px);display:grid;gap:22px;align-content:start}
+.chead{font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chead::before{content:"# ";color:var(--mute)}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--vio);display:grid;place-items:center}
+.who{font-weight:700}.app{background:var(--blurple);color:#fff;font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;margin:0 6px;vertical-align:2px}
+.when{color:var(--mute);font-size:13px}
+.emb{margin-top:6px;background:var(--panel2);border-left:4px solid var(--vio);border-radius:6px;padding:12px 14px;max-width:520px}
+.emb.ok{border-color:var(--ok)}
+.emb h4{margin:0 0 8px;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;font-size:14px}
+.grid3 dt{font-weight:700}.grid3 dd{margin:0;color:var(--mute)}
+.foot{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dbtn{background:var(--blurple);color:#fff;border-radius:4px;padding:7px 14px;font-size:14px;font-weight:600}
+.dbtn.g{background:var(--ok)}
+.sample{color:var(--mute);font-size:13px;margin-top:10px}
 
-  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--signal);display:flex;align-items:center;gap:12px}
-  .eyebrow::before{content:"";width:34px;height:1px;background:var(--signal);display:inline-block}
+/* case study */
+.alt{background:#1a1725}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card p{color:var(--mute);margin:8px 0 0;font-size:15px}
+.tag{display:inline-block;font-size:13px;color:var(--vio);font-weight:600;margin-bottom:6px}
 
-  .hero h1{font-family:var(--display);font-weight:700;
-    font-size:clamp(2.7rem,8.5vw,5.6rem);line-height:.98;letter-spacing:-.01em;
-    margin:22px 0 20px;max-width:14ch}
-  .hero h1 em{font-style:normal;color:var(--signal)}
-  .lede{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:44ch}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:26px;position:relative}
+.st{position:relative;padding:0 10px 0 0}
+.st .dot{height:44px;display:flex;align-items:center}
+.st .dot i{display:block;width:20px;height:20px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 6px color-mix(in srgb,var(--vio) 25%,transparent);position:relative;z-index:1}
+.st:last-child .dot i{background:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}
+.st::before{content:"";position:absolute;left:10px;right:0;top:20px;height:4px;background:var(--vio);opacity:.55}
+.st:last-child::before{display:none}
+.st h3{font-size:17px;margin-top:6px}
+.st p{color:var(--mute);font-size:14.5px;margin-top:6px}
+.token{position:absolute;top:14px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;z-index:2;animation:run 7s linear infinite}
+@keyframes run{from{left:0}to{left:calc(100% - 16px)}}
+@media(prefers-reduced-motion:reduce){.token{display:none}}
+.guar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 
-  .readout{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 22px;
-    font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--faint)}
-  .readout .live{color:var(--trace);display:flex;align-items:center;gap:8px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--trace);
-    box-shadow:0 0 0 0 rgba(69,214,198,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(69,214,198,.5)}
-    70%{box-shadow:0 0 0 9px rgba(69,214,198,0)}100%{box-shadow:0 0 0 0 rgba(69,214,198,0)}}
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.offer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
+.offer.hi{border-color:var(--vio);background:color-mix(in srgb,var(--vio) 12%,var(--panel))}
+.price{font-size:30px;font-weight:800;margin:10px 0 2px;white-space:nowrap}
+.price small{font-size:14px;color:var(--mute);font-weight:500}
+.offer ul{padding-left:18px;margin:12px 0 0;color:var(--mute);font-size:15px}
+.offer li{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
 
-  /* ---------- SECTION SCAFFOLD ---------- */
-  section{padding:96px 0}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;
-    gap:20px;margin-bottom:44px;flex-wrap:wrap}
-  .sec-head h2{font-family:var(--display);font-weight:600;
-    font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.01em}
-  .sec-head .count{font-family:var(--mono);font-size:.8rem;color:var(--faint);
-    letter-spacing:.1em}
+.contact{background:var(--vio);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact .lede{color:#efe8ff}
+.cbox{background:#fff;color:#1a1530;border-radius:12px;padding:20px}
+.cbox .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e6e1f5}
+.cbox .row:last-child{border:0}
+.cbox span{color:#5b5475}
+footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
 
-  /* ---------- PROJECTS ---------- */
-  .projects{display:flex;flex-direction:column;gap:1px;
-    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .proj{background:var(--surface);display:grid;grid-template-columns:210px 1fr;
-    gap:32px;padding:34px 32px;position:relative;
-    transition:background .3s ease}
-  .proj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
-    background:var(--signal);transform:scaleY(0);transform-origin:top;
-    transition:transform .35s ease}
-  .proj:hover{background:var(--surface-2)}
-  .proj:hover::before{transform:scaleY(1)}
-
-  .proj-meta{display:flex;flex-direction:column;gap:14px}
-  .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--signal);
-    border:1px solid var(--line-2);border-radius:100px;padding:6px 14px;
-    align-self:start;white-space:nowrap}
-  .mini-wave{width:100%;height:38px;color:var(--trace);opacity:.7}
-
-  .proj h3{font-family:var(--display);font-weight:600;font-size:1.4rem;
-    line-height:1.15;margin-bottom:12px}
-  .proj p{color:var(--muted);font-size:1rem;margin-bottom:18px;max-width:58ch}
-  .demonstrates{font-size:.92rem;color:var(--ink);display:flex;gap:12px;
-    padding-top:16px;border-top:1px solid var(--line)}
-  .demonstrates .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--faint);white-space:nowrap;padding-top:3px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .chip{font-family:var(--mono);font-size:.74rem;color:var(--muted);
-    background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:4px 10px}
-
-  /* ---------- ABOUT (expandable) ---------- */
-  .about{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
-  .about>summary{cursor:pointer;list-style:none;font-family:var(--mono);
-    font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);
-    display:flex;align-items:center;gap:10px;user-select:none;width:fit-content}
-  .about>summary::-webkit-details-marker{display:none}
-  .about>summary::before{content:"+";font-size:1.05rem;line-height:1;color:var(--signal)}
-  .about[open]>summary::before{content:"\2013"}
-  .about>summary:hover{color:var(--trace)}
-  .about>summary:hover::before{color:var(--trace)}
-  .about-body{margin-top:24px;display:flex;flex-direction:column;gap:26px}
-  .about-body>p{color:var(--muted);font-size:.96rem;max-width:62ch;margin:0}
-  .about-block .label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--faint);margin-bottom:16px}
-  .feat{display:grid;grid-template-columns:170px 1fr;gap:2px 22px;
-    padding:12px 0;border-top:1px solid var(--line)}
-  .feat:first-of-type{border-top:none;padding-top:0}
-  .feat .fname{font-family:var(--display);font-weight:600;font-size:.98rem;color:var(--ink)}
-  .feat .fdesc{color:var(--muted);font-size:.92rem}
-  .about .chips{margin-top:0}
-  .about-link{font-family:var(--mono);font-size:.8rem;color:var(--trace);
-    display:inline-flex;align-items:center;gap:8px;width:fit-content;transition:color .2s ease}
-  .about-link:hover{color:var(--signal)}
-  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-  .shots a{display:block;line-height:0}
-  .shots img{width:100%;height:auto;display:block;border:1px solid var(--line-2);
-    border-radius:8px;background:var(--bg-2);transition:border-color .25s ease}
-  .shots a:hover img{border-color:var(--signal)}
-  @media(max-width:720px){.feat{grid-template-columns:1fr;gap:4px}}
-
-  /* ---------- SKILLS ---------- */
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .spec{background:var(--surface);padding:28px 26px}
-  .spec .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--signal);margin-bottom:16px}
-  .spec ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .spec li{color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:10px}
-  .spec li::before{content:"";width:5px;height:5px;background:var(--trace);
-    border-radius:50%;flex-shrink:0}
-
-  /* ---------- CONTACT ---------- */
-  .contact{border-top:1px solid var(--line);text-align:center;padding:110px 0 96px}
-  .contact h2{font-family:var(--display);font-weight:700;
-    font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em;margin-bottom:18px}
-  .contact p{color:var(--muted);max-width:42ch;margin:0 auto 34px}
-  .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:.85rem;letter-spacing:.06em;
-    padding:14px 26px;border-radius:8px;transition:all .25s ease;border:1px solid transparent}
-  .btn.primary{background:var(--signal);color:#0B1220;font-weight:600}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--signal)}
-  .btn.ghost{border-color:var(--line-2);color:var(--ink)}
-  .btn.ghost:hover{border-color:var(--signal);color:var(--signal)}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;
-    font-family:var(--mono);font-size:.76rem;color:var(--faint);
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
-  /* ---------- REVEAL ---------- */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  @media(max-width:720px){
-    .proj{grid-template-columns:1fr;gap:20px;padding:28px 22px}
-    .mini-wave{display:none}
-    .demonstrates{flex-direction:column;gap:6px}
-    section{padding:72px 0}
-  }
-  @media(prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none}
-  }
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.card li{margin-bottom:5px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stack span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap;color:var(--mute)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:10px;scrollbar-color:var(--line) transparent}
+.gal figure{flex:none;width:min(460px,82vw);margin:0;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.gal img{display:block;width:100%;height:240px;object-fit:contain;object-position:left top;background:#2b2d31;border-radius:8px}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}
+.galnav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:18px}
+.galnav button:hover{background:var(--panel2)}.galnav button:focus-visible{outline:2px solid var(--vio)}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.st:nth-child(3)::before{display:none}.token{display:none}}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr);gap:20px}.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.steps,.guar{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.offers,.steps,.guar{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.st::before{left:9px;right:auto;width:4px;top:20px;height:calc(100% + 22px)}.st{padding-left:40px}.st .dot{position:absolute;left:0;top:0}.st:nth-child(3)::before{display:block}.st:last-child::before{display:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H6a2 2 0 0 1-2-2z"/></svg></span>stup</a>
+  <div class="links">
+    <a href="#aera"><span class="fr">Réalisation</span><span class="en">Case study</span></a>
+    <a href="#riot">LoL &amp; Twitch</a>
+    <a href="#offres"><span class="fr">Offres</span><span class="en">Services</span></a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button id="l-fr" aria-pressed="true">FR</button><button id="l-en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
 
-<!-- ========== HERO ========== -->
-<header class="hero">
-  <canvas id="scope" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="eyebrow">RF Engineering Student · Freelance Developer</div>
-    <h1>Bots, scrapers &amp; <em>real-time</em> automation.</h1>
-    <p class="lede">I build Python &amp; JavaScript tools that talk to live APIs, read the web as it renders, and run on their own -no babysitting.</p>
-    <div class="readout">
-      <span class="live"><span class="dot"></span>AVAILABLE FOR FREELANCE</span>
-      <span>PYTHON</span><span>JAVASCRIPT</span><span>SELENIUM</span><span>DISCORD.JS</span><span>TWITCH&nbsp;API</span><span>RIOT&nbsp;API</span>
+<header class="band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><span class="fr">Serveurs et bots Discord qui font tourner votre communauté</span><span class="en">Discord servers and bots that run your community for you</span></h1>
+      <p class="lede" style="margin-top:14px"><span class="fr">Je conçois la structure, les rôles et un bot sur mesure : tickets, modération, boutique, et liaison avec votre jeu ou votre stream (Minecraft, League of Legends, Twitch). Votre staff gère les joueurs, le bot gère le reste.</span><span class="en">I design the structure, the roles and a custom bot: tickets, moderation, a shop, and a link to your game or stream (Minecraft, League of Legends, Twitch). Your staff handles players, the bot handles the rest.</span></p>
+      <div class="cta"><a class="btn" href="#contact"><span class="fr">Demander un audit gratuit</span><span class="en">Get a free audit</span></a><a class="btn ghost" href="#aera"><span class="fr">Voir une réalisation</span><span class="en">See a project</span></a></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="win" aria-label="Aperçu d'un serveur réalisé">
+    <aside class="side">
+      <div class="srv">Aera <span style="color:var(--mute)">▾</span></div>
+      <div class="cat"><span class="fr">Support</span><span class="en">Support</span></div>
+      <span class="ch">aide</span><span class="ch on">ouvrir-un-ticket</span><span class="ch">faq-fr</span><span class="ch">rapport-bugs</span><span class="ch">recrutements</span>
+      <div class="cat">Logs</div>
+      <span class="ch">achat-boutique</span><span class="ch">tickets-logs</span><span class="ch">preban-logs</span><span class="ch">giveaway-logs</span><span class="ch">commands-logs</span>
+      <div class="cat"><span class="fr">Vocaux</span><span class="en">Voice</span></div>
+      <span class="ch v">Vocal Aera 2</span><span class="ch v">Créer mon salon</span>
+    </aside>
+    <div class="chat">
+      <div class="chead">ouvrir-un-ticket</div>
+      <div class="msg"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></div><div>
+        <span class="who">AeraSRP</span><span class="app">APP</span><span class="when">25/07/2026 16:34</span>
+        <div class="emb"><h4>🎫 Support AeraSRP</h4><div><span class="fr">Clique sur un bouton ci-dessous pour ouvrir un ticket.</span><span class="en">Click a button below to open a ticket.</span></div><div class="foot">by stup</div></div>
+        <div class="btns"><span class="dbtn">Ticket - Support</span><span class="dbtn">Ticket - Signalement</span><span class="dbtn">Ticket - Remboursement</span><span class="dbtn">Ticket - Paysafecard</span><span class="dbtn">Ticket - Contestation</span></div>
+      </div></div>
+      <div class="msg"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></div><div>
+        <span class="who">AeraSRP</span><span class="app">APP</span><span class="when">09/11/2026 16:15</span>
+        <div class="emb ok"><h4>🛒 <span class="fr">Nouvel achat boutique</span><span class="en">New shop purchase</span></h4>
+          <dl class="grid3"><div><dt><span class="fr">Commande</span><span class="en">Order</span></dt><dd class="mono">AERA-7Q2MXD</dd></div><div><dt><span class="fr">Joueur</span><span class="en">Player</span></dt><dd class="mono">Kaelys</dd></div><div><dt>Pack</dt><dd>Supernova</dd></div><div><dt><span class="fr">Étoiles</span><span class="en">Stars</span></dt><dd>4 000</dd></div><div><dt><span class="fr">Prix</span><span class="en">Price</span></dt><dd style="white-space:nowrap">19,99 €</dd></div><div><dt><span class="fr">Livraison</span><span class="en">Delivery</span></dt><dd>✅ <span class="fr">Créditée en jeu</span><span class="en">Credited in game</span></dd></div></dl>
+          <div class="foot">by stup</div></div>
+      </div></div>
+      <div class="msg"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></div><div>
+        <span class="who">AeraSRP</span><span class="app">APP</span><span class="when">04/08/2026 22:25</span>
+        <div class="emb"><h4>📜 <span class="fr">Règlement : en résumé</span><span class="en">Rules: in short</span></h4><div><span class="fr">Faites preuve de bon sens, amusez-vous et respectez la communauté.</span><span class="en">Use common sense, have fun and respect the community.</span></div></div>
+        <div class="btns"><span class="dbtn g">✅ <span class="fr">Accepter le règlement</span><span class="en">Accept the rules</span></span></div>
+      </div></div>
     </div>
   </div>
-</header>
+  <p class="sample"><span class="fr">Reconstitution des panneaux réels du bot ; le pseudo et le numéro de commande sont fictifs.</span><span class="en">Recreation of the bot's real panels; the player name and order number are made up.</span></p>
+</div></header>
 
-<!-- ========== PROJECTS ========== -->
-<section id="work" class="wrap">
-  <div class="sec-head">
-    <h2>Selected work</h2>
-    <span class="count">05 PROJECTS</span>
+<section class="band alt" id="aera"><div class="wrap case">
+  <div>
+    <span class="tag"><span class="fr">Réalisation</span><span class="en">Case study</span></span>
+    <h2>Aera, <span class="fr">serveur Minecraft</span><span class="en">a Minecraft server</span></h2>
+    <p class="lede"><span class="fr">Serveur Discord et bot construits de zéro pour une communauté Minecraft Java et Bedrock : 549 membres, 34 boosts.</span><span class="en">Discord server and bot built from scratch for a Java and Bedrock Minecraft community: 549 members, 34 boosts.</span></p>
+    <p class="lede"><span class="fr">Le même bot a ensuite été adapté à un second serveur (nouvelle identité, nouveaux rôles, nouvelle boutique), sans perdre les comptes liés ni l'historique des achats.</span><span class="en">The same bot was later adapted to a second server (new branding, roles and shop) while keeping linked accounts and purchase history.</span></p>
+    <p class="lede">Node.js · discord.js v14 · Stripe · WebSocket · SQLite · <span class="fr">plugin Paper/Folia (Java)</span><span class="en">Paper/Folia plugin (Java)</span></p>
   </div>
+  <div class="feat" id="feat"></div>
+</div></section>
 
-  <div class="projects">
+<section class="band" id="flow"><div class="wrap">
+  <h2><span class="fr">Un achat sur le site arrive en jeu tout seul</span><span class="en">A purchase on the website lands in game by itself</span></h2>
+  <p class="lede"><span class="fr">Le circuit de la boutique, du clic « Acheter » jusqu'à la trace dans Discord. Aucune action du staff.</span><span class="en">The shop pipeline, from the “Buy” click to the log in Discord. No staff action needed.</span></p>
+  <div class="flow" id="fl"><span class="token" aria-hidden="true"></span></div>
+  <div class="guar" id="guar"></div>
+</div></section>
 
-    <article class="proj reveal">
-      <div class="proj-meta">
-        <span class="tag">Real-time API</span>
-        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H30 L38 6 L46 32 L54 19 H74 L82 10 L90 28 L98 19 H160" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
-      <div class="proj-body">
-        <h3>Live engagement bot -Twitch × League of Legends</h3>
-        <p>A Twitch chat bot for a live streamer, wired into both the Riot Games and Twitch APIs. Commands like <strong>!stats</strong> and <strong>!KDA</strong> surface the streamer's live in-game numbers straight into chat. With <strong>!predi on</strong>, the bot polls every 15 seconds to detect when a match starts, automatically opens a Twitch prediction, then reads the match result at the end to settle it -with zero manual input.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Multi-API integration (Riot + Twitch), real-time game-state polling, and fully automated event-driven predictions.</span></div>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Twitch API</span><span class="chip">Riot API</span></div>
-
-        <details class="about">
-          <summary>About this project</summary>
-          <div class="about-body">
-            <p>A viewer-engagement bot built for a League of Legends streamer. It connects the streamer's live game data to their Twitch channel, turning every match into interactive content for the chat -live stats on demand and predictions that open and settle themselves.</p>
-
-            <div class="about-block">
-              <div class="label">Features</div>
-              <div class="feat"><span class="fname">Live stats</span><span class="fdesc">!stats and !KDA commands pull the streamer's current in-game numbers into Twitch chat on demand.</span></div>
-              <div class="feat"><span class="fname">Auto predictions</span><span class="fdesc">!predi on enables a loop that checks every 15 seconds whether the streamer is in a game, opens a Twitch prediction when a match starts, and closes it automatically on the result at the end.</span></div>
-              <div class="feat"><span class="fname">Game detection</span><span class="fdesc">Match state is detected in real time through the Riot Spectator data running on the streamer's own machine.</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Tech stack</div>
-              <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Twitch API</span><span class="chip">Riot API</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Highlights</div>
-              <p>Coordinating two live APIs, polling game state on a timer, and driving a complete open → detect → settle prediction cycle with no manual intervention.</p>
-            </div>
-
-            <!-- SCREENSHOTS: 
-            <div class="about-block">
-              <div class="label">Screenshots</div>
-              <div class="shots">
-                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
-                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
-              </div>
-            </div>
-            -->
-          </div>
-        </details>
-      </div>
-    </article>
-
-    <article class="proj reveal">
-      <div class="proj-meta">
-        <span class="tag">Scraping</span>
-        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 30 C20 30 20 8 40 8 C60 8 60 30 80 30 C100 30 100 12 120 12 C140 12 140 26 160 26" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
-      <div class="proj-body">
-        <h3>Self-learning quiz bot -JKLM / PopSauce</h3>
-        <p>A desktop-launched bot that plays an online quiz game on its own. Through a small Python interface you enter the room code; the bot then joins in the browser via Selenium, reads each question and image as it renders, and answers automatically. Answers it doesn't know are captured and saved to a JSON file -so it gets sharper every round.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Browser automation, real-time scraping, a persistent JSON knowledge base, and fallback logic that learns from every miss.</span></div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">JSON</span></div>
-
-        <details class="about">
-          <summary>About this project</summary>
-          <div class="about-body">
-            <p>A bot that plays a live browser quiz game autonomously. You launch it from a small desktop interface and enter the room code; from there it drives a real browser session, reading the game in real time and building up its own answer bank as it plays.</p>
-
-            <div class="about-block">
-              <div class="label">Features</div>
-              <div class="feat"><span class="fname">Desktop launcher</span><span class="fdesc">A small Python interface where you paste the room code to start the bot.</span></div>
-              <div class="feat"><span class="fname">Autonomous play</span><span class="fdesc">Joins the game in the browser with Selenium and reads each question and image as the page renders.</span></div>
-              <div class="feat"><span class="fname">Self-learning</span><span class="fdesc">Answers it doesn't know are captured and stored in a JSON file, so accuracy improves the more it plays.</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Tech stack</div>
-              <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">JSON</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Highlights</div>
-              <p>Real-time browser scraping paired with a persistent, growing knowledge base -a system that measurably gets better with use.</p>
-            </div>
-
-            <!-- SCREENSHOTS: to add photos, put your image files next to index.html (e.g. in a "screenshots" folder), then uncomment the block below and edit the paths and alt text.
-            <div class="about-block">
-              <div class="label">Screenshots</div>
-              <div class="shots">
-                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
-                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
-              </div>
-            </div>
-            -->
-          </div>
-        </details>
-      </div>
-    </article>
-
-    <article class="proj reveal">
-      <div class="proj-meta">
-        <span class="tag">Moderation</span>
-        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H26 V7 H52 V31 H78 V13 H104 V25 H130 V19 H160" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
-      <div class="proj-body">
-        <h3>Ticketing &amp; moderation system -Discord bot</h3>
-        <p>A full community-management bot: a ticket system that handles support requests from open to close, plus moderation tools with complete action logging for traceability.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Stateful bot development, permission handling, and structured logging.</span></div>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">discord.js</span></div>
-
-        <details class="about">
-          <summary>About this project</summary>
-          <div class="about-body">
-            <p>A multi-feature Discord bot built with Node.js and discord.js, running 24/7 for a live streamer's community. It centralizes moderation, member support, live notifications, and interactive engagement into a single service, leaning heavily on Discord's interaction components (buttons, modals, select menus) and two external API integrations.</p>
-
-            <div class="about-block">
-              <div class="label">Features</div>
-              <div class="feat"><span class="fname">Moderation</span><span class="fdesc">Complete suite with time-based sanctions (tempban, tempmute) that auto-expire. Every command is logged to a dedicated channel, and affected members are notified by DM.</span></div>
-              <div class="feat"><span class="fname">Ticket system</span><span class="fdesc">Interactive support built on buttons, modals (modalSubmit), StringSelectMenu and UserSelectMenu -a clean open → handle → close flow, each ticket in its own channel.</span></div>
-              <div class="feat"><span class="fname">LoLdle game</span><span class="fdesc">A daily "guess the champion" game that resets automatically at midnight, with champion selection via a select menu and a built-in stats system.</span></div>
-              <div class="feat"><span class="fname">LoL stats</span><span class="fdesc">Direct Riot Games API integration to fetch player statistics from a League of Legends summoner name on demand.</span></div>
-              <div class="feat"><span class="fname">Twitch alerts</span><span class="fdesc">Twitch API integration that detects when a streamer goes live and notifies the Discord community in real time.</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Tech stack</div>
-              <div class="chips"><span class="chip">Node.js</span><span class="chip">JavaScript</span><span class="chip">discord.js</span><span class="chip">Riot API</span><span class="chip">Twitch API</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Highlights</div>
-              <p>Deep use of discord.js interaction components, time-based automation (scheduled resets and self-expiring sanctions), multi-API integration with real-time data, and a modular architecture separating events, handlers, and features.</p>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Screenshots</div>
-              <div class="shots">
-                <a href="images/tickets.png" target="_blank"><img src="images/tickets.png" alt=""></a>
-                <a href="images/loldle.png" target="_blank"><img src="images/loldle.png" alt=""></a>
-                <a href="images/commandlist.png" target="_blank"><img src="images/commandlist.png" alt=""></a>
-                <a href="images/ban.png" target="_blank"><img src="images/ban.png" alt=""></a>
-                <a href="images/clear.png" target="_blank"><img src="images/clear.png" alt=""></a>
-                <a href="images/modifrole.png" target="_blank"><img src="images/modifrole.png" alt=""></a>
-                <a href="images/userinfo.png" target="_blank"><img src="images/userinfo.png" alt=""></a>
-                <a href="images/welcome.png" target="_blank"><img src="images/welcome.png" alt=""></a>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
-    </article>
-
-    <article class="proj reveal">
-      <div class="proj-meta">
-        <span class="tag">Automation</span>
-        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 26 L36 26 L44 12 L52 26 L96 26 L104 12 L112 26 L160 26" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
-      <div class="proj-body">
-        <h3>Live notifications -Discord × Twitch API</h3>
-        <p>A bot that watches a streamer's status through the Twitch API and, the moment they go live, posts a rich embed in a Discord channel and pings the <strong>@notifstream</strong> role -so the community never misses a stream.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Twitch API integration, automated notifications, and role-based community alerts.</span></div>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Twitch API</span><span class="chip">discord.js</span></div>
-
-        <details class="about">
-          <summary>About this project</summary>
-          <div class="about-body">
-            <p>A notification bot linking Twitch to Discord. It monitors a streamer's live status and turns each go-live into an instant, formatted alert for the community.</p>
-
-            <div class="about-block">
-              <div class="label">Features</div>
-              <div class="feat"><span class="fname">Live detection</span><span class="fdesc">Tracks the streamer's status through the Twitch API and reacts the moment they go live.</span></div>
-              <div class="feat"><span class="fname">Rich alerts</span><span class="fdesc">Posts a formatted embed in a Discord channel and pings the @notifstream role so subscribers get notified.</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Tech stack</div>
-              <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Twitch API</span><span class="chip">discord.js</span></div>
-            </div>
-
-            <div class="about-block">
-              <div class="label">Highlights</div>
-              <p>A lightweight always-on service bridging two platforms, with role-targeted alerts that reach exactly the members who opted in.</p>
-            </div>
-
-            <!-- SCREENSHOTS: to add photos, put your image files next to index.html (e.g. in a "screenshots" folder), then uncomment the block below and edit the paths and alt text.
-            <div class="about-block">
-              <div class="label">Screenshots</div>
-              <div class="shots">
-                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
-                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
-              </div>
-            </div>
-            -->
-          </div>
-        </details>
-      </div>
-    </article>
-
-    <article class="proj reveal">
-      <div class="proj-meta">
-        <span class="tag">Build</span>
-        <svg class="mini-wave" viewBox="0 0 160 38" fill="none" aria-hidden="true"><path d="M0 19 H40 L48 19 L48 8 H80 L88 19 H120 L128 30 H160" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
-      <div class="proj-body">
-        <h3>Discord server architecture for a streamer</h3>
-        <p>End-to-end setup of a community server: channel structure, role hierarchy, and fine-grained permissions.</p>
-        <div class="demonstrates"><span class="k">Demonstrates</span><span>Delivering a client project start to finish, with structure and organization.</span></div>
-        <div class="chips"><span class="chip">Discord</span></div>
-
-        <details class="about">
-          <summary>About this project</summary>
-          <div class="about-body">
-            <p><!-- Write a short description of this project here. --></p>
-
-            <!-- Optional: uncomment and fill in the blocks below for more detail.
-            <div class="about-block">
-              <div class="label">Features</div>
-              <div class="feat"><span class="fname">Feature</span><span class="fdesc">Description</span></div>
-            </div>
-            <div class="about-block">
-              <div class="label">Tech stack</div>
-              <div class="chips"><span class="chip">Tech</span></div>
-            </div>
-            <div class="about-block">
-              <div class="label">Highlights</div>
-              <p>What this project demonstrates.</p>
-            </div>
-            -->
-
-            <!-- SCREENSHOTS: to add photos, put your image files next to index.html (e.g. in a "screenshots" folder), then uncomment the block below and edit the paths and alt text.
-            <div class="about-block">
-              <div class="label">Screenshots</div>
-              <div class="shots">
-                <a href="screenshots/example-1.png" target="_blank"><img src="screenshots/example-1.png" alt="Describe what this screenshot shows"></a>
-                <a href="screenshots/example-2.png" target="_blank"><img src="screenshots/example-2.png" alt="Describe what this screenshot shows"></a>
-              </div>
-            </div>
-            -->
-          </div>
-        </details>
-      </div>
-    </article>
-
+<section class="band alt" id="riot"><div class="wrap">
+  <h2><span class="fr">League of Legends et Twitch, branchés sur votre communauté</span><span class="en">League of Legends and Twitch, wired into your community</span></h2>
+  <p class="lede"><span class="fr">Les données du jeu et du stream arrivent d'elles-mêmes dans le chat Twitch et sur Discord.</span><span class="en">Game and stream data reach Twitch chat and Discord on their own.</span></p>
+  <div class="trio">
+    <div class="card"><span class="tag">Twitch × Riot API</span><h3><span class="fr">Bot de stream LoL</span><span class="en">LoL stream bot</span></h3><p><span class="fr">Pour un streamer League of Legends : ses stats en direct dans le chat, et des prédictions Twitch qui s'ouvrent et se clôturent seules.</span><span class="en">For a League of Legends streamer: live stats in chat, and Twitch predictions that open and settle themselves.</span></p>
+      <ul><li><span class="fr"><code>!stats</code> et <code>!KDA</code> : les chiffres de la partie en cours</span><span class="en"><code>!stats</code> and <code>!KDA</code>: numbers from the current game</span></li><li><span class="fr"><code>!predi on</code> : détection du début de partie toutes les 15 s, prédiction ouverte puis réglée sur le résultat</span><span class="en"><code>!predi on</code>: game start detected every 15 s, prediction opened then settled on the result</span></li></ul>
+      <div class="stack"><span>Node.js</span><span>Twitch API</span><span>Riot API</span></div></div>
+    <div class="card"><span class="tag">discord.js × Riot × Twitch</span><h3><span class="fr">Bot Discord d'un streamer</span><span class="en">A streamer's Discord bot</span></h3><p><span class="fr">Un seul service, en ligne 24 h/24, pour toute la communauté.</span><span class="en">One always-on service for the whole community.</span></p>
+      <ul><li><span class="fr">Tickets par boutons, formulaires et menus</span><span class="en">Tickets with buttons, forms and menus</span></li><li><span class="fr">LoLdle quotidien, remis à zéro à minuit, avec statistiques</span><span class="en">Daily LoLdle, reset at midnight, with stats</span></li><li><span class="fr">Stats de joueur LoL via l'API Riot</span><span class="en">LoL player stats from the Riot API</span></li><li><span class="fr">Alerte de live Twitch avec ping du rôle abonné</span><span class="en">Twitch go-live alert pinging the opt-in role</span></li><li><span class="fr">Sanctions temporaires qui expirent seules, logs et DM au membre</span><span class="en">Self-expiring temp sanctions, logs and DM to the member</span></li></ul>
+      <div class="stack"><span>discord.js</span><span>Riot API</span><span>Twitch API</span></div></div>
+    <div class="card"><span class="tag">Riot API · Python · React</span><h3>outdiff.lol</h3><p><span class="fr">Un coach qui analyse les parties LoL via l'API Riot et montre ce qui coûte des games. Son Discord rassemble avis, suggestions et clips, et le staff reçoit des alertes de santé du site, du worker et de la clé Riot, avec la marche à suivre.</span><span class="en">A coach that analyses LoL games through the Riot API and shows what loses games. Its Discord gathers reviews, suggestions and clips, and staff get health alerts for the site, the worker and the Riot key, with the fix to apply.</span></p>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>React</span><span>Riot API</span></div></div>
   </div>
-</section>
-
-<!-- ========== SKILLS ========== -->
-<section id="skills" class="wrap">
-  <div class="sec-head">
-    <h2>Capabilities</h2>
-    <span class="count">SPEC SHEET</span>
+  <div class="gal" id="gal" tabindex="0" aria-label="Captures / Screenshots">
+    <figure><img src="images/tickets.png" alt="Panneau de tickets à boutons" loading="lazy"><figcaption><span class="fr">Panneau de tickets du bot streamer</span><span class="en">The streamer bot's ticket panel</span></figcaption></figure>
+    <figure><img src="images/loldle.png" alt="Lancement du LoLdle quotidien" loading="lazy"><figcaption><span class="fr">LoLdle quotidien : un salon créé par partie</span><span class="en">Daily LoLdle: one channel created per game</span></figcaption></figure>
+    <figure><img src="images/commandlist.png" alt="Liste des commandes slash" loading="lazy"><figcaption><span class="fr">Commandes slash : modération, jeu, musique</span><span class="en">Slash commands: moderation, game, music</span></figcaption></figure>
+    <figure><img src="images/ban.png" alt="Log de sanction" loading="lazy"><figcaption><span class="fr">Log de sanction détaillé</span><span class="en">Detailed sanction log</span></figcaption></figure>
+    <figure><img src="images/welcome.png" alt="Règlement illustré" loading="lazy"><figcaption><span class="fr">Règlement illustré d'un serveur communautaire</span><span class="en">Illustrated rules of a community server</span></figcaption></figure>
   </div>
-  <div class="skills-grid">
-    <div class="spec reveal">
-      <div class="label">Development</div>
-      <ul><li>Python</li><li>JavaScript / Node.js</li><li>Discord bots (discord.js)</li><li>Real-time systems</li></ul>
-    </div>
-    <div class="spec reveal">
-      <div class="label">Data &amp; Scraping</div>
-      <ul><li>Selenium</li><li>Dynamic-content extraction</li><li>JSON / file storage</li><li>Data pipelines</li></ul>
-    </div>
-    <div class="spec reveal">
-      <div class="label">Integrations</div>
-      <ul><li>Twitch API</li><li>Riot Games API</li><li>REST APIs</li><li>Webhooks</li></ul>
-    </div>
-    <div class="spec reveal">
-      <div class="label">Automation</div>
-      <ul><li>Event-driven systems</li><li>Scheduled tasks</li><li>Always-on services</li><li>Self-correcting logic</li></ul>
-    </div>
-  </div>
-</section>
+  <div class="galnav"><button id="gprev" aria-label="Précédent / Previous">←</button><button id="gnext" aria-label="Suivant / Next">→</button></div>
+</div></section>
 
-<!-- ========== CONTACT ========== -->
-<section class="contact">
-  <div class="wrap">
-    <div class="eyebrow" style="justify-content:center">Open to work</div>
-    <h2>Let's build the tool<br>you keep meaning to make.</h2>
-    <p>Custom bots, scrapers, and automation -delivered fast, documented, and built to keep running.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:stupzerpl@gmail.com">Get in touch</a>
-      <a class="btn ghost" href="https://github.com/stupzouille" target="_blank" rel="noopener">GitHub</a>
-    </div>
+<section class="band" id="projets"><div class="wrap">
+  <h2><span class="fr">Autres projets</span><span class="en">Other projects</span></h2>
+  <div class="trio">
+    <div class="card"><span class="tag">Discord × Twitch</span><h3><span class="fr">Notifications de live</span><span class="en">Live notifications</span></h3><p><span class="fr">Le bot surveille le statut du streamer via l'API Twitch et, dès qu'il passe en live, poste une annonce et ping le rôle des abonnés aux notifications.</span><span class="en">The bot watches the streamer's status through the Twitch API and, the moment they go live, posts an announcement and pings the notification role.</span></p></div>
+    <div class="card"><span class="tag">Discord</span><h3><span class="fr">Serveur d'un streamer</span><span class="en">A streamer's server</span></h3><p><span class="fr">Mise en place complète d'un serveur communautaire : structure des salons, hiérarchie des rôles, permissions fines.</span><span class="en">Full setup of a community server: channel structure, role hierarchy, fine-grained permissions.</span></p></div>
+    <div class="card"><span class="tag">Minecraft 26.3</span><h3>BlockBlock</h3><p><span class="fr">Le bot d'Aera redéployé sur un nouveau serveur : nouvelle identité visuelle, rôles repris de l'existant sans doublons, boutique renommée, comptes liés et achats conservés. Charte de salons cohérente générée par le bot (compteurs, tickets, vocaux).</span><span class="en">Aera's bot redeployed on a new server: new branding, existing roles reused without duplicates, renamed shop, linked accounts and purchases kept. Consistent channel naming generated by the bot (counters, tickets, voice).</span></p></div>
   </div>
-</section>
+</div></section>
 
-<footer class="wrap">
-  <span>© 2026 stup</span>
-  <span>PYTHON · JAVASCRIPT · REAL-TIME AUTOMATION</span>
-</footer>
+<section class="band alt" id="offres"><div class="wrap">
+  <h2><span class="fr">Offres</span><span class="en">Services</span></h2>
+  <p class="lede"><span class="fr">Prix de départ indicatifs, devis précis après l'audit.</span><span class="en">Indicative starting prices, exact quote after the audit.</span></p>
+  <div class="offers" id="offers"></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2><span class="fr">Un audit gratuit de votre serveur</span><span class="en">A free audit of your server</span></h2>
+    <p class="lede"><span class="fr">Envoyez-moi le lien de votre serveur. Je reviens avec trois ou quatre améliorations concrètes et une maquette, sans engagement.</span><span class="en">Send me your server link. I'll come back with three or four concrete improvements and a mock-up, no commitment.</span></p>
+  </div>
+  <div class="cbox">
+    <div class="row"><span>Discord</span><b>stup</b></div>
+    <div class="row"><span>Email</span><a href="mailto:stupzerpl@gmail.com"><b>stupzerpl@gmail.com</b></a></div>
+    <div class="row"><span>GitHub</span><a href="https://github.com/stupzouille"><b>stupzouille</b></a></div>
+    <div class="row"><span class="fr">Langues</span><span class="en">Languages</span><b><span class="fr">Français, anglais</span><span class="en">French, English</span></b></div>
+  </div>
+</div></section>
+<footer>stup · <span class="fr">Serveurs et bots Discord</span><span class="en">Discord servers and bots</span></footer>
 
 <script>
-/* ---- Oscilloscope hero ---- */
-(function(){
-  const c=document.getElementById('scope');if(!c)return;
-  const ctx=c.getContext('2d');
-  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let w,h,dpr;
-  function size(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    const r=c.getBoundingClientRect();
-    w=c.width=Math.max(1,r.width*dpr);
-    h=c.height=Math.max(1,r.height*dpr);
-  }
-  size();window.addEventListener('resize',size);
+{
+const T=(fr,en)=>`<span class="fr">${fr}</span><span class="en">${en}</span>`;
+const figs=[["13 000+",T("lignes de code du bot","lines of bot code")],["25",T("commandes slash","slash commands")],["5",T("types de tickets","ticket types")],["11",T("salons de logs","log channels")]];
+document.getElementById('figs').innerHTML=figs.map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join('');
 
-  function grid(){
-    ctx.strokeStyle='rgba(122,142,178,0.06)';ctx.lineWidth=1*dpr;
-    const step=46*dpr;
-    for(let x=0;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
-    for(let y=0;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
-  }
+const feat=[
+ [T("Tickets","Tickets"),T("Cinq types avec formulaire adapté, questions masquées si le compte est déjà lié, preuve jointe, logs complets.","Five types with a tailored form, questions hidden when the account is already linked, proof upload, full logs.")],
+ [T("Modération","Moderation"),T("Ban, kick, mute temporaire, préban avec salon de contestation et ban automatique après 7 jours. Un modérateur ne peut pas sanctionner plus gradé que lui.","Ban, kick, temp mute, pre-ban with an appeal channel and automatic ban after 7 days. Moderators can't sanction anyone above their rank.")],
+ [T("Boutique","Shop"),T("Paiement Stripe et paysafecard, numéro de commande, livraison automatique en jeu, suivi des revenus.","Stripe and paysafecard payments, order numbers, automatic in-game delivery, revenue tracking.")],
+ [T("Liaison Discord ↔ jeu","Discord ↔ game link"),T("Code généré en jeu puis <code>/link</code> sur Discord : rôles Java / Bedrock, pseudo synchronisé, récompense donnée une seule fois.","Code generated in game, then <code>/link</code> on Discord: Java / Bedrock roles, synced nickname, one-time reward.")],
+ [T("Giveaways","Giveaways"),T("Côté Discord ou Minecraft, tirage automatique à l'échéance, lot livré directement en jeu.","On Discord or Minecraft, automatic draw at the deadline, prize delivered straight in game.")],
+ [T("Staff","Staff"),T("Candidatures par formulaire, réunions planifiées, chat staff relié au jeu.","Applications by form, scheduled meetings, staff chat bridged to the game.")],
+ [T("Vie du serveur","Community"),T("Vocaux temporaires, concours d'invitations, compteurs de membres et de joueurs en ligne, statut du serveur en direct.","Temporary voice channels, invite contests, member and online-player counters, live server status.")],
+ [T("Accueil","Onboarding"),T("Règlement à accepter par bouton, rôle automatique, message de bienvenue et remerciement des boosts.","Rules accepted with a button, auto role, welcome message and boost thank-you.")]
+];
+document.getElementById('feat').innerHTML=feat.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
 
-  function wave(t){
-    const mid=h*0.5, amp=h*0.16;
-    ctx.beginPath();
-    for(let x=0;x<=w;x+=2*dpr){
-      const u=x/w;
-      // amplitude-modulated carrier -an RF-flavoured trace
-      const carrier=Math.sin(u*Math.PI*2*7 + t*1.6);
-      const envelope=0.55+0.45*Math.sin(u*Math.PI*2*1.3 - t*0.7);
-      const drift=Math.sin(u*Math.PI*2*2.2 + t*0.9)*0.25;
-      const y=mid+(carrier*envelope+drift)*amp;
-      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-    }
-    ctx.strokeStyle='#FFB020';
-    ctx.lineWidth=2*dpr;
-    ctx.shadowColor='rgba(255,176,32,0.5)';
-    ctx.shadowBlur=14*dpr;
-    ctx.stroke();
-    ctx.shadowBlur=0;
-  }
+const fl=[
+ [T("Site boutique","Shop website"),T("Le joueur choisit un pack et saisit son pseudo.","The player picks a pack and enters their name.")],
+ ["Stripe",T("Paiement sécurisé, le prix vient du bot, jamais du navigateur.","Secure payment; the price comes from the bot, never the browser.")],
+ [T("Bot","Bot"),T("Vérifie la signature, bloque les doublons, attribue le numéro de commande.","Checks the signature, blocks duplicates, assigns the order number.")],
+ [T("Pont WebSocket","WebSocket bridge"),T("Connexion authentifiée vers le serveur de jeu.","Authenticated link to the game server.")],
+ [T("Plugin en jeu","Game plugin"),T("Crédite le joueur, ou garde un cadeau s'il est hors ligne.","Credits the player, or stores a gift if they're offline.")],
+ ["Discord",T("Trace dans <code>#achat-boutique</code>, verte, orange ou rouge selon le résultat.","Log in <code>#achat-boutique</code>, green, orange or red depending on the outcome.")]
+];
+document.getElementById('fl').insertAdjacentHTML('beforeend',fl.map(([h,p])=>`<div class="st"><div class="dot"><i></i></div><h3>${h}</h3><p>${p}</p></div>`).join(''));
 
-  function frame(ms){
-    ctx.clearRect(0,0,w,h);
-    grid();
-    wave(ms*0.001);
-    requestAnimationFrame(frame);
-  }
-  if(reduce){ctx.clearRect(0,0,w,h);grid();wave(0.6);}
-  else requestAnimationFrame(frame);
-})();
+const guar=[
+ [T("Aucun achat perdu","No lost purchase"),T("Une livraison échouée est retentée toutes les 30 minutes pendant 14 jours.","A failed delivery is retried every 30 minutes for 14 days.")],
+ [T("Rien d'exécutable à distance","Nothing remotely executable"),T("Le bot n'envoie au jeu que des clés autorisées, jamais une commande libre.","The bot only sends whitelisted keys to the game, never a free-form command.")],
+ [T("Java et Bedrock","Java and Bedrock"),T("Pseudos Bedrock gérés de bout en bout, avec une aide affichée à l'achat.","Bedrock names handled end to end, with help shown at checkout.")]
+];
+document.getElementById('guar').innerHTML=guar.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
 
-/* ---- Scroll reveal ---- */
-(function(){
-  const els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return;}
-  const io=new IntersectionObserver((ent)=>{
-    ent.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:0.12});
-  els.forEach(e=>io.observe(e));
-})();
+const offers=[
+ [T("Setup serveur","Server setup"),"60 €","",[T("Catégories et salons","Categories and channels"),T("Rôles et permissions","Roles and permissions"),T("Onboarding et règlement","Onboarding and rules"),T("Bots publics configurés","Public bots configured")],0],
+ [T("Bot sur mesure","Custom bot"),"150 €","",[T("Tickets, modération, logs","Tickets, moderation, logs"),T("Panneaux à boutons et formulaires","Button panels and forms"),T("Aux couleurs du serveur","In your server's branding"),T("Hébergement et mise en ligne","Hosting and deployment")],1],
+ [T("Liaison jeu et boutique","Game link and shop"),"400 €","",[T("Paiement Stripe","Stripe payments"),T("Livraison automatique en jeu","Automatic in-game delivery"),T("Liaison des comptes","Account linking"),T("Minecraft, API Riot, Twitch","Minecraft, Riot API, Twitch")],0],
+ [T("Suivi","Maintenance"),"20 €",T(" / mois"," / month"),[T("Mises à jour du bot","Bot updates"),T("Nouvelles commandes","New commands"),T("Surveillance et correctifs","Monitoring and fixes"),T("Support prioritaire","Priority support")],0]
+];
+document.getElementById('offers').innerHTML=offers.map(([h,p,u,l,hi])=>`<div class="offer${hi?' hi':''}"><h3>${h}</h3><div class="price"><small>${T("dès ","from ")}</small>${p}<small>${u}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const steps=[
+ [T("Audit","Audit"),T("Je parcours votre serveur et liste ce qui freine votre staff et vos membres.","I go through your server and list what slows down your staff and members.")],
+ [T("Maquette","Mock-up"),T("Structure et panneaux proposés avant d'écrire une ligne de code.","Structure and panels proposed before any code is written.")],
+ [T("Livraison","Delivery"),T("Mise en place sur votre serveur, testée avec votre équipe.","Set up on your server and tested with your team.")],
+ [T("Suivi","Follow-up"),T("Documentation, passation au staff, et évolutions si besoin.","Documentation, staff handover, and changes when needed.")]
+];
+document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*((f?f.offsetWidth:400)+14),behavior:'smooth'});};
+document.getElementById('gprev').addEventListener('click',()=>step(-1));
+document.getElementById('gnext').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}if(e.key==='ArrowRight'){e.preventDefault();step(1);}});
+
+const root=document.documentElement,bf=document.getElementById('l-fr'),be=document.getElementById('l-en');
+const setLang=l=>{root.dataset.lang=l;root.lang=l;bf.setAttribute('aria-pressed',l==='fr');be.setAttribute('aria-pressed',l==='en');};
+bf.addEventListener('click',()=>{setLang('fr');history.replaceState(null,'',location.pathname+location.search);});
+be.addEventListener('click',()=>{setLang('en');location.hash='en';});
+const fromHash=()=>{if(location.hash==='#en')setLang('en');};
+fromHash();window.addEventListener('hashchange',fromHash);
+}
 </script>
 </body>
 </html>
