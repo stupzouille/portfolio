@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr" data-lang="fr">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stup Discord portfolio</title>
-<meta name="claude:search" content="Portfolio of a developer who builds custom Discord bots and servers, in French and English. Dark page with a soft red accent: a framed Discord bot panel, a comparison of all-in-one bots versus a custom bot, module cards with small Discord mock-ups (tickets, shop to game delivery, account linking, moderation, Twitch and League of Legends, giveaways), a Minecraft case study, a screenshot carousel, service offers and contact.">
+<meta name="claude:search" content="Portfolio of a developer who builds custom Discord bots and servers, in English with a French version. Dark page with a soft red accent: a framed Discord bot panel, a comparison of all-in-one bots versus a custom bot, module cards with small Discord mock-ups (tickets, shop to game delivery, account linking, moderation, Twitch and League of Legends, giveaways), a Minecraft case study, a screenshot carousel, service offers and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -162,7 +162,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
     <a href="#offres"><span class="fr">Offres</span><span class="en">Services</span></a>
     <a href="#contact">Contact</a>
   </div>
-  <div class="lang" role="group" aria-label="Langue / Language"><button id="l-fr" aria-pressed="true">FR</button><button id="l-en" aria-pressed="false">EN</button></div>
+  <div class="lang" role="group" aria-label="Langue / Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-fr" aria-pressed="false">FR</button></div>
 </div></nav>
 
 <header class="band glowbg" id="top"><div class="wrap hero">
@@ -337,9 +337,9 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();st
 
 const root=document.documentElement,bf=$('l-fr'),be=$('l-en');
 const setLang=l=>{root.dataset.lang=l;root.lang=l;bf.setAttribute('aria-pressed',l==='fr');be.setAttribute('aria-pressed',l==='en');};
-bf.addEventListener('click',()=>{setLang('fr');history.replaceState(null,'',location.pathname+location.search);});
-be.addEventListener('click',()=>{setLang('en');location.hash='en';});
-const fromHash=()=>{if(location.hash==='#en')setLang('en');};
+bf.addEventListener('click',()=>{setLang('fr');location.hash='fr';});
+be.addEventListener('click',()=>{setLang('en');history.replaceState(null,'',location.pathname+location.search);});
+const fromHash=()=>{if(location.hash==='#fr')setLang('fr');else if(location.hash==='#en')setLang('en');};
 fromHash();window.addEventListener('hashchange',fromHash);
 }
 </script>
