@@ -4,260 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stup Discord portfolio</title>
-<meta name="claude:search" content="Portfolio of a Discord server and bot developer, in French and English. Shows a mock Discord window with the bot's real panels (tickets, shop purchase log, rules), the systems built for a Minecraft community server, a payment-to-game delivery diagram, League of Legends and Twitch bots with a screenshot carousel, other projects, service offers with starting prices and a contact section. Dark, Discord-like look with purple accents; a freelance services page.">
+<meta name="claude:search" content="Portfolio of a developer who builds custom Discord bots and servers, in French and English. Dark page with a soft red accent: a framed Discord bot panel, a comparison of all-in-one bots versus a custom bot, module cards with small Discord mock-ups (tickets, shop to game delivery, account linking, moderation, Twitch and League of Legends, giveaways), a Minecraft case study, a screenshot carousel, service offers and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a freelance's shop window, confident and precise, no hype
-   IDEA the page behaves like a Discord server: the work is shown as the channels and bot panels it really produces
-   PICTURE a large Discord-style window: channel sidebar + three real bot panels (ticket buttons, shop log, rules)
-   COLOUR night ground #14121c in both themes, panels #1e1b29, Aera violet #9b6bff leading, blurple buttons, green success
-   TYPE Figtree 800 for titles + Figtree text, JetBrains Mono only for order ids and commands
-   LAYOUT title across the top with figures to its right, window full width beneath; phone: title, window (chat only), figures */
-:root{color-scheme:dark;--bg:#14121c;--panel:#1e1b29;--panel2:#262335;--line:#34304a;--ink:#efedf6;--mute:#a9a4bd;--vio:#9b6bff;--blurple:#5865f2;--ok:#3ba55d;--warn:#f0b232}
+/* VOICE occasion: a craftsman's shop window, dark and confident but calm, no hard sell
+   IDEA the page is built from the bot's own parts: Discord panels, buttons and toggles show each module as it really looks
+   PICTURE a framed Discord panel of a delivered bot (its modules and controls), softly lit in red
+   COLOUR warm black ground in both themes, cards one step lighter, muted red #e5484d accent with low glow, Discord blurple only on buttons
+   TYPE Poppins 800 titles + Inter text
+   LAYOUT hero: title and figures left, framed panel right; then comparison, module grid (list + mini mock-up per card), case study, LoL/Twitch, offers, contact; phone stacks title, panel, figures */
+:root{color-scheme:dark;--bg:#0e0c0d;--card:#171314;--card2:#1e191a;--line:#2e2527;--ink:#f3eded;--mute:#a99c9d;--red:#e5484d;--red2:#ff8589;--blurple:#5865f2;--ok:#3ba55d;--glow:0 0 0 1px rgba(229,72,77,.28),0 24px 70px -34px rgba(229,72,77,.55)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 [data-lang=fr] .en,[data-lang=en] .fr{display:none}
-h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.4vw,58px);font-weight:800}
+h1 .r,h2 .r{color:var(--red)}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:10px}
 h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-p{margin:0 0 12px;max-width:68ch}
+p{margin:0 0 12px;max-width:66ch}
 .lede{color:var(--mute);font-size:17px}
-code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
-code{background:var(--panel2);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--card2);padding:1px 6px;border-radius:4px}
+.glowbg{background:radial-gradient(900px 520px at 88% -8%,rgba(229,72,77,.15),transparent 62%),radial-gradient(700px 420px at -10% 110%,rgba(229,72,77,.07),transparent 60%)}
 
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,12,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
-.logo{width:32px;height:32px;border-radius:10px;background:var(--vio);display:grid;place-items:center}
-.links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Poppins,sans-serif;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 20px -6px rgba(229,72,77,.7)}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
 .links a{text-decoration:none;color:var(--mute);font-weight:500}
 .links a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;padding:8px 12px;min-height:28px;font-weight:600;color:var(--mute)}
-.lang button[aria-pressed=true]{background:var(--vio);color:#fff}
-.lang button:focus-visible,.btn:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.lang button{all:unset;cursor:pointer;padding:8px 12px;font-weight:600;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 
-.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
-.fig b{display:block;font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px -12px rgba(229,72,77,.8)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:18px}
+.fig{padding-right:12px}
+.fig+.fig{border-left:1px solid var(--line);padding-left:16px}
+.fig b{display:block;font:800 clamp(24px,2.6vw,30px)/1.1 Poppins,sans-serif;white-space:nowrap}
 .fig span{color:var(--mute);font-size:14px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--vio);color:#fff;font-weight:700;text-decoration:none}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 
-/* Discord-like window */
-.win{display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
-.side{background:#191724;padding:14px 10px;border-right:1px solid var(--line);font-size:15px}
-.srv{font-weight:800;padding:4px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:10px;display:flex;justify-content:space-between}
-.cat{color:var(--mute);font-size:13px;font-weight:600;padding:12px 8px 4px}
-.ch{display:block;padding:5px 8px;border-radius:6px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch::before{content:"#";margin-right:6px;opacity:.6}
-.ch.v::before{content:"◖";}
-.ch.on{background:var(--panel2);color:var(--ink)}
-.chat{padding:18px clamp(12px,2vw,24px);display:grid;gap:22px;align-content:start}
-.chead{font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.chead::before{content:"# ";color:var(--mute)}
-.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
-.av{width:40px;height:40px;border-radius:50%;background:var(--vio);display:grid;place-items:center}
-.who{font-weight:700}.app{background:var(--blurple);color:#fff;font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;margin:0 6px;vertical-align:2px}
+/* framed panel */
+.dev{background:linear-gradient(180deg,#1c1617,#141011);border-radius:24px;padding:14px;box-shadow:var(--glow);transform:rotate(1.2deg)}
+.scr{background:#1f1b1c;border-radius:14px;padding:18px;border:1px solid #2b2324}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:15px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--red);flex:none;display:grid;place-items:center}
+.who{font-weight:700}.app{background:var(--blurple);color:#fff;font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px}
 .when{color:var(--mute);font-size:13px}
-.emb{margin-top:6px;background:var(--panel2);border-left:4px solid var(--vio);border-radius:6px;padding:12px 14px;max-width:520px}
-.emb.ok{border-color:var(--ok)}
-.emb h4{margin:0 0 8px;font-size:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;font-size:14px}
-.grid3 dt{font-weight:700}.grid3 dd{margin:0;color:var(--mute)}
+.emb{background:#2a2526;border-left:4px solid var(--red);border-radius:6px;padding:14px 16px;font-size:14.5px}
+.emb h4{margin:0 0 4px;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin-top:12px}
+.cols b{grid-column:1/-1;margin-top:6px}
+.dotl{display:flex;align-items:center;gap:8px;color:#d9cfd0}
+.dotl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+.sel{display:flex;justify-content:space-between;align-items:center;background:#1a1617;border:1px solid #3a3133;border-radius:6px;padding:10px 12px;margin-top:12px;font-size:14px;color:#cfc5c6}
+.dbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.db{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:6px;background:#3a3436;color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap}
+.db.b{background:var(--blurple)}.db.g{background:var(--ok)}.db.r{background:var(--red)}
 .foot{margin-top:10px;font-size:12.5px;color:var(--mute)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.dbtn{background:var(--blurple);color:#fff;border-radius:4px;padding:7px 14px;font-size:14px;font-weight:600}
-.dbtn.g{background:var(--ok)}
-.sample{color:var(--mute);font-size:13px;margin-top:10px}
+.sample{color:var(--mute);font-size:13px;margin-top:14px}
 
-/* case study */
-.alt{background:#1a1725}
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card p{color:var(--mute);margin:8px 0 0;font-size:15px}
-.tag{display:inline-block;font-size:13px;color:var(--vio);font-weight:600;margin-bottom:6px}
+/* comparison */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.vsc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.vsc.me{box-shadow:var(--glow);border-color:transparent;background:linear-gradient(180deg,#1d1617,var(--card))}
+.vsc h3{margin-bottom:12px}
+.vsc dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0}
+.vsc dt{color:var(--mute);font-size:14px}
+.vsc dd{margin:0}
+.vsc.them dd{color:#cbbfc0}
 
-/* flow */
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:26px;position:relative}
-.st{position:relative;padding:0 10px 0 0}
-.st .dot{height:44px;display:flex;align-items:center}
-.st .dot i{display:block;width:20px;height:20px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 6px color-mix(in srgb,var(--vio) 25%,transparent);position:relative;z-index:1}
-.st:last-child .dot i{background:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}
-.st::before{content:"";position:absolute;left:10px;right:0;top:20px;height:4px;background:var(--vio);opacity:.55}
-.st:last-child::before{display:none}
-.st h3{font-size:17px;margin-top:6px}
-.st p{color:var(--mute);font-size:14.5px;margin-top:6px}
-.token{position:absolute;top:14px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;z-index:2;animation:run 7s linear infinite}
-@keyframes run{from{left:0}to{left:calc(100% - 16px)}}
-@media(prefers-reduced-motion:reduce){.token{display:none}}
-.guar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:18px;align-items:start;transition:border-color .2s}
+.mod:hover{border-color:rgba(229,72,77,.45)}
+.ic{width:40px;height:40px;border-radius:12px;background:rgba(229,72,77,.12);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:22px;height:22px;stroke:var(--red2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chk{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
+.chk li{display:flex;gap:10px;margin-bottom:8px}
+.chk li::before{content:"";flex:none;width:14px;height:8px;border-left:2px solid var(--red2);border-bottom:2px solid var(--red2);transform:rotate(-45deg);margin-top:5px}
+.for{display:inline-block;font-size:13px;color:var(--mute);margin-top:6px}
+.mini{background:#121011;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px}
+.mini .t{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.mini .t::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--red)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;background:#1b1718;margin-bottom:6px}
+.mrow span:last-child{color:var(--mute);white-space:nowrap}
+.tog{width:30px;height:16px;border-radius:99px;background:var(--red);position:relative;flex:none}
+.tog::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.tog.off{background:#4a4244}.tog.off::after{right:auto;left:2px}
 
-/* offers */
-.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-.offer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
-.offer.hi{border-color:var(--vio);background:color-mix(in srgb,var(--vio) 12%,var(--panel))}
-.price{font-size:30px;font-weight:800;margin:10px 0 2px;white-space:nowrap}
-.price small{font-size:14px;color:var(--mute);font-weight:500}
-.offer ul{padding-left:18px;margin:12px 0 0;color:var(--mute);font-size:15px}
-.offer li{margin-bottom:6px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
-.steps p{color:var(--mute);font-size:15px;margin-top:6px}
+/* case + flow */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:start}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pills span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute);white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.st h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.st h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(229,72,77,.18)}
+.st:last-child h3::before{background:var(--ok);box-shadow:0 0 0 4px rgba(59,165,93,.18)}
+.st p{color:var(--mute);font-size:14.5px;margin:6px 0 0}
+.guar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.guar div{border-top:2px solid var(--red);padding-top:10px}
+.guar p{color:var(--mute);font-size:14.5px;margin:4px 0 0}
 
-.contact{background:var(--vio);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
-.contact .lede{color:#efe8ff}
-.cbox{background:#fff;color:#1a1530;border-radius:12px;padding:20px}
-.cbox .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e6e1f5}
-.cbox .row:last-child{border:0}
-.cbox span{color:#5b5475}
-footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
-
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-.card ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
-.card li{margin-bottom:5px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.stack span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap;color:var(--mute)}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:10px;scrollbar-color:var(--line) transparent}
-.gal figure{flex:none;width:min(460px,82vw);margin:0;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+/* riot + gallery */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{color:var(--mute);font-size:15px;margin:8px 0 0}
+.tag{display:inline-block;font-size:13px;color:var(--red2);font-weight:600;margin-bottom:6px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:10px;scrollbar-color:var(--line) transparent}
+.gal figure{flex:none;width:min(460px,82vw);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .gal img{display:block;width:100%;height:240px;object-fit:contain;object-position:left top;background:#2b2d31;border-radius:8px}
 .gal figcaption{font-size:14px;color:var(--mute);margin-top:10px}
-.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}
-.galnav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:18px}
-.galnav button:hover{background:var(--panel2)}.galnav button:focus-visible{outline:2px solid var(--vio)}
-@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.st:nth-child(3)::before{display:none}.token{display:none}}
-@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr);gap:20px}.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:720px){.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.steps,.guar{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.lang{margin-left:auto}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.offers,.steps,.guar{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.st::before{left:9px;right:auto;width:4px;top:20px;height:calc(100% + 22px)}.st{padding-left:40px}.st .dot{position:absolute;left:0;top:0}.st:nth-child(3)::before{display:block}.st:last-child::before{display:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.galnav{display:flex;gap:8px;justify-content:flex-end}
+.galnav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;font-size:18px}
+.galnav button:hover{background:var(--card2)}
+
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.offer.hi{box-shadow:var(--glow);border-color:transparent}
+.price{font:800 30px Poppins,sans-serif;margin:10px 0 0;white-space:nowrap}
+.price small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
+
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;background:linear-gradient(135deg,#2a1214,#170f10 60%);border-radius:24px;padding:clamp(22px,4vw,44px);box-shadow:var(--glow)}
+.cbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 18px}
+.cbox .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.cbox .row:last-child{border:0}
+.cbox span{color:var(--mute)}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+
+@media(max-width:1080px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.mod{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.case,.contact .wrap{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.dev{transform:none}}
+@media(max-width:720px){.links{display:none}.lang{margin-left:auto}.vs,.mods{grid-template-columns:minmax(0,1fr)}.flow,.guar,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.fig:nth-child(3){border-left:0;padding-left:0}.offers,.flow,.guar,.steps{grid-template-columns:minmax(0,1fr)}.vsc dl{grid-template-columns:minmax(0,1fr);gap:2px}.vsc dd{margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H6a2 2 0 0 1-2-2z"/></svg></span>stup</a>
+  <a class="brand" href="#top"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H6a2 2 0 0 1-2-2z"/></svg></span>stup</a>
   <div class="links">
-    <a href="#aera"><span class="fr">Réalisation</span><span class="en">Case study</span></a>
-    <a href="#riot">LoL &amp; Twitch</a>
+    <a href="#modules">Modules</a>
+    <a href="#aera"><span class="fr">Réalisations</span><span class="en">Work</span></a>
     <a href="#offres"><span class="fr">Offres</span><span class="en">Services</span></a>
     <a href="#contact">Contact</a>
   </div>
-  <div class="lang" role="group" aria-label="Langue / Language">
-    <button id="l-fr" aria-pressed="true">FR</button><button id="l-en" aria-pressed="false">EN</button>
-  </div>
+  <div class="lang" role="group" aria-label="Langue / Language"><button id="l-fr" aria-pressed="true">FR</button><button id="l-en" aria-pressed="false">EN</button></div>
 </div></nav>
 
-<header class="band" id="top"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1><span class="fr">Serveurs et bots Discord qui font tourner votre communauté</span><span class="en">Discord servers and bots that run your community for you</span></h1>
-      <p class="lede" style="margin-top:14px"><span class="fr">Je conçois la structure, les rôles et un bot sur mesure : tickets, modération, boutique, et liaison avec votre jeu ou votre stream (Minecraft, League of Legends, Twitch). Votre staff gère les joueurs, le bot gère le reste.</span><span class="en">I design the structure, the roles and a custom bot: tickets, moderation, a shop, and a link to your game or stream (Minecraft, League of Legends, Twitch). Your staff handles players, the bot handles the rest.</span></p>
-      <div class="cta"><a class="btn" href="#contact"><span class="fr">Demander un audit gratuit</span><span class="en">Get a free audit</span></a><a class="btn ghost" href="#aera"><span class="fr">Voir une réalisation</span><span class="en">See a project</span></a></div>
-    </div>
+<header class="band glowbg" id="top"><div class="wrap hero">
+  <div>
+    <h1><span class="fr">Un bot Discord <span class="r">fait pour votre serveur.</span></span><span class="en">A Discord bot <span class="r">made for your server.</span></span></h1>
+    <p class="lede" style="margin-top:18px"><span class="fr">Pas un bot générique à 150 fonctions : seulement ce dont votre communauté a besoin, à votre nom, relié à votre jeu, votre boutique ou votre stream.</span><span class="en">Not a generic bot with 150 features: only what your community needs, under your name, linked to your game, your shop or your stream.</span></p>
+    <div class="cta"><a class="btn" href="#contact"><span class="fr">Parler de mon projet</span><span class="en">Talk about my project</span> →</a><a class="btn ghost" href="#aera"><span class="fr">Voir une réalisation</span><span class="en">See a project</span></a></div>
     <div class="figs" id="figs"></div>
   </div>
-
-  <div class="win" aria-label="Aperçu d'un serveur réalisé">
-    <aside class="side">
-      <div class="srv">Aera <span style="color:var(--mute)">▾</span></div>
-      <div class="cat"><span class="fr">Support</span><span class="en">Support</span></div>
-      <span class="ch">aide</span><span class="ch on">ouvrir-un-ticket</span><span class="ch">faq-fr</span><span class="ch">rapport-bugs</span><span class="ch">recrutements</span>
-      <div class="cat">Logs</div>
-      <span class="ch">achat-boutique</span><span class="ch">tickets-logs</span><span class="ch">preban-logs</span><span class="ch">giveaway-logs</span><span class="ch">commands-logs</span>
-      <div class="cat"><span class="fr">Vocaux</span><span class="en">Voice</span></div>
-      <span class="ch v">Vocal Aera 2</span><span class="ch v">Créer mon salon</span>
-    </aside>
-    <div class="chat">
-      <div class="chead">ouvrir-un-ticket</div>
-      <div class="msg"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></div><div>
-        <span class="who">AeraSRP</span><span class="app">APP</span><span class="when">25/07/2026 16:34</span>
-        <div class="emb"><h4>🎫 Support AeraSRP</h4><div><span class="fr">Clique sur un bouton ci-dessous pour ouvrir un ticket.</span><span class="en">Click a button below to open a ticket.</span></div><div class="foot">by stup</div></div>
-        <div class="btns"><span class="dbtn">Ticket - Support</span><span class="dbtn">Ticket - Signalement</span><span class="dbtn">Ticket - Remboursement</span><span class="dbtn">Ticket - Paysafecard</span><span class="dbtn">Ticket - Contestation</span></div>
-      </div></div>
-      <div class="msg"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></div><div>
-        <span class="who">AeraSRP</span><span class="app">APP</span><span class="when">09/11/2026 16:15</span>
-        <div class="emb ok"><h4>🛒 <span class="fr">Nouvel achat boutique</span><span class="en">New shop purchase</span></h4>
-          <dl class="grid3"><div><dt><span class="fr">Commande</span><span class="en">Order</span></dt><dd class="mono">AERA-7Q2MXD</dd></div><div><dt><span class="fr">Joueur</span><span class="en">Player</span></dt><dd class="mono">Kaelys</dd></div><div><dt>Pack</dt><dd>Supernova</dd></div><div><dt><span class="fr">Étoiles</span><span class="en">Stars</span></dt><dd>4 000</dd></div><div><dt><span class="fr">Prix</span><span class="en">Price</span></dt><dd style="white-space:nowrap">19,99 €</dd></div><div><dt><span class="fr">Livraison</span><span class="en">Delivery</span></dt><dd>✅ <span class="fr">Créditée en jeu</span><span class="en">Credited in game</span></dd></div></dl>
-          <div class="foot">by stup</div></div>
-      </div></div>
-      <div class="msg"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></div><div>
-        <span class="who">AeraSRP</span><span class="app">APP</span><span class="when">04/08/2026 22:25</span>
-        <div class="emb"><h4>📜 <span class="fr">Règlement : en résumé</span><span class="en">Rules: in short</span></h4><div><span class="fr">Faites preuve de bon sens, amusez-vous et respectez la communauté.</span><span class="en">Use common sense, have fun and respect the community.</span></div></div>
-        <div class="btns"><span class="dbtn g">✅ <span class="fr">Accepter le règlement</span><span class="en">Accept the rules</span></span></div>
-      </div></div>
-    </div>
+  <div>
+    <div class="dev"><div class="scr">
+      <div class="mh"><span class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="6"/></svg></span><span class="who">AeraSRP</span><span class="app">APP</span><span class="when"><span class="fr">Aujourd'hui à 16:15</span><span class="en">Today at 4:15 PM</span></span></div>
+      <div class="emb">
+        <h4><span class="fr">Aide AeraSRP</span><span class="en">AeraSRP help</span></h4>
+        <div style="color:#cfc5c6"><span class="fr">25 commandes · conçu pour Aera · 549 membres</span><span class="en">25 commands · built for Aera · 549 members</span></div>
+        <div class="cols" id="devcols"></div>
+        <div class="foot">by stup</div>
+      </div>
+      <div class="sel"><span><span class="fr">Choisir un module…</span><span class="en">Pick a module…</span></span><span>⌄</span></div>
+      <div class="dbtns"><span class="db b"><span class="fr">Ouvrir un ticket</span><span class="en">Open a ticket</span></span><span class="db"><span class="fr">Boutique</span><span class="en">Shop</span></span><span class="db"><span class="fr">Lier mon compte</span><span class="en">Link my account</span></span></div>
+    </div></div>
+    <p class="sample"><span class="fr">Panneau reconstitué à partir du bot livré pour Aera.</span><span class="en">Panel recreated from the bot delivered for Aera.</span></p>
   </div>
-  <p class="sample"><span class="fr">Reconstitution des panneaux réels du bot ; le pseudo et le numéro de commande sont fictifs.</span><span class="en">Recreation of the bot's real panels; the player name and order number are made up.</span></p>
 </div></header>
 
-<section class="band alt" id="aera"><div class="wrap case">
+<section class="band"><div class="wrap">
+  <h2><span class="fr">Tout-en-un ou <span class="r">sur mesure</span> ?</span><span class="en">All-in-one or <span class="r">custom-made</span>?</span></h2>
+  <p class="lede"><span class="fr">Les gros bots publics sont parfaits pour démarrer. Quand votre serveur a un jeu, une boutique ou un staff à outiller, un bot à vous va plus loin.</span><span class="en">Big public bots are great to get started. Once your server has a game, a shop or a staff to equip, a bot of your own goes further.</span></p>
+  <div class="vs" id="vs"></div>
+</div></section>
+
+<section class="band glowbg" id="modules" style="background-color:#110e0f"><div class="wrap">
+  <h2><span class="fr">Des modules déjà éprouvés, <span class="r">assemblés pour vous</span></span><span class="en">Proven modules, <span class="r">put together for you</span></span></h2>
+  <p class="lede"><span class="fr">Chaque module ci-dessous tourne déjà sur un vrai serveur. Votre bot reprend ceux qu'il vous faut, adaptés à vos règles, et j'écris le reste.</span><span class="en">Every module below already runs on a real server. Your bot takes the ones you need, adapted to your rules, and I write the rest.</span></p>
+  <div class="mods" id="mods"></div>
+  <p class="sample"><span class="fr">Pseudos et numéros des maquettes fictifs.</span><span class="en">Names and numbers in the mock-ups are made up.</span></p>
+</div></section>
+
+<section class="band" id="aera"><div class="wrap case">
   <div>
     <span class="tag"><span class="fr">Réalisation</span><span class="en">Case study</span></span>
     <h2>Aera, <span class="fr">serveur Minecraft</span><span class="en">a Minecraft server</span></h2>
-    <p class="lede"><span class="fr">Serveur Discord et bot construits de zéro pour une communauté Minecraft Java et Bedrock : 549 membres, 34 boosts.</span><span class="en">Discord server and bot built from scratch for a Java and Bedrock Minecraft community: 549 members, 34 boosts.</span></p>
-    <p class="lede"><span class="fr">Le même bot a ensuite été adapté à un second serveur (nouvelle identité, nouveaux rôles, nouvelle boutique), sans perdre les comptes liés ni l'historique des achats.</span><span class="en">The same bot was later adapted to a second server (new branding, roles and shop) while keeping linked accounts and purchase history.</span></p>
-    <p class="lede">Node.js · discord.js v14 · Stripe · WebSocket · SQLite · <span class="fr">plugin Paper/Folia (Java)</span><span class="en">Paper/Folia plugin (Java)</span></p>
+    <p class="lede"><span class="fr">Serveur Discord et bot construits de zéro pour une communauté Java et Bedrock de 549 membres et 34 boosts. Le même bot a ensuite été adapté à un second serveur, BlockBlock, sans perdre comptes liés ni achats.</span><span class="en">Discord server and bot built from scratch for a Java and Bedrock community of 549 members and 34 boosts. The same bot was later adapted to a second server, BlockBlock, keeping linked accounts and purchases.</span></p>
+    <div class="pills"><span>Node.js</span><span>discord.js v14</span><span>Stripe</span><span>WebSocket</span><span>SQLite</span><span><span class="fr">Plugin Paper/Folia</span><span class="en">Paper/Folia plugin</span></span></div>
   </div>
-  <div class="feat" id="feat"></div>
+  <div>
+    <h3 style="margin-bottom:12px"><span class="fr">Un achat sur le site arrive en jeu tout seul</span><span class="en">A website purchase lands in game by itself</span></h3>
+    <div class="flow" id="fl"></div>
+    <div class="guar" id="guar"></div>
+  </div>
 </div></section>
 
-<section class="band" id="flow"><div class="wrap">
-  <h2><span class="fr">Un achat sur le site arrive en jeu tout seul</span><span class="en">A purchase on the website lands in game by itself</span></h2>
-  <p class="lede"><span class="fr">Le circuit de la boutique, du clic « Acheter » jusqu'à la trace dans Discord. Aucune action du staff.</span><span class="en">The shop pipeline, from the “Buy” click to the log in Discord. No staff action needed.</span></p>
-  <div class="flow" id="fl"><span class="token" aria-hidden="true"></span></div>
-  <div class="guar" id="guar"></div>
-</div></section>
-
-<section class="band alt" id="riot"><div class="wrap">
-  <h2><span class="fr">League of Legends et Twitch, branchés sur votre communauté</span><span class="en">League of Legends and Twitch, wired into your community</span></h2>
-  <p class="lede"><span class="fr">Les données du jeu et du stream arrivent d'elles-mêmes dans le chat Twitch et sur Discord.</span><span class="en">Game and stream data reach Twitch chat and Discord on their own.</span></p>
-  <div class="trio">
-    <div class="card"><span class="tag">Twitch × Riot API</span><h3><span class="fr">Bot de stream LoL</span><span class="en">LoL stream bot</span></h3><p><span class="fr">Pour un streamer League of Legends : ses stats en direct dans le chat, et des prédictions Twitch qui s'ouvrent et se clôturent seules.</span><span class="en">For a League of Legends streamer: live stats in chat, and Twitch predictions that open and settle themselves.</span></p>
-      <ul><li><span class="fr"><code>!stats</code> et <code>!KDA</code> : les chiffres de la partie en cours</span><span class="en"><code>!stats</code> and <code>!KDA</code>: numbers from the current game</span></li><li><span class="fr"><code>!predi on</code> : détection du début de partie toutes les 15 s, prédiction ouverte puis réglée sur le résultat</span><span class="en"><code>!predi on</code>: game start detected every 15 s, prediction opened then settled on the result</span></li></ul>
-      <div class="stack"><span>Node.js</span><span>Twitch API</span><span>Riot API</span></div></div>
-    <div class="card"><span class="tag">discord.js × Riot × Twitch</span><h3><span class="fr">Bot Discord d'un streamer</span><span class="en">A streamer's Discord bot</span></h3><p><span class="fr">Un seul service, en ligne 24 h/24, pour toute la communauté.</span><span class="en">One always-on service for the whole community.</span></p>
-      <ul><li><span class="fr">Tickets par boutons, formulaires et menus</span><span class="en">Tickets with buttons, forms and menus</span></li><li><span class="fr">LoLdle quotidien, remis à zéro à minuit, avec statistiques</span><span class="en">Daily LoLdle, reset at midnight, with stats</span></li><li><span class="fr">Stats de joueur LoL via l'API Riot</span><span class="en">LoL player stats from the Riot API</span></li><li><span class="fr">Alerte de live Twitch avec ping du rôle abonné</span><span class="en">Twitch go-live alert pinging the opt-in role</span></li><li><span class="fr">Sanctions temporaires qui expirent seules, logs et DM au membre</span><span class="en">Self-expiring temp sanctions, logs and DM to the member</span></li></ul>
-      <div class="stack"><span>discord.js</span><span>Riot API</span><span>Twitch API</span></div></div>
-    <div class="card"><span class="tag">Riot API · Python · React</span><h3>outdiff.lol</h3><p><span class="fr">Un coach qui analyse les parties LoL via l'API Riot et montre ce qui coûte des games. Son Discord rassemble avis, suggestions et clips, et le staff reçoit des alertes de santé du site, du worker et de la clé Riot, avec la marche à suivre.</span><span class="en">A coach that analyses LoL games through the Riot API and shows what loses games. Its Discord gathers reviews, suggestions and clips, and staff get health alerts for the site, the worker and the Riot key, with the fix to apply.</span></p>
-      <div class="stack"><span>Python</span><span>FastAPI</span><span>React</span><span>Riot API</span></div></div>
-  </div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Captures / Screenshots">
-    <figure><img src="images/tickets.png" alt="Panneau de tickets à boutons" loading="lazy"><figcaption><span class="fr">Panneau de tickets du bot streamer</span><span class="en">The streamer bot's ticket panel</span></figcaption></figure>
-    <figure><img src="images/loldle.png" alt="Lancement du LoLdle quotidien" loading="lazy"><figcaption><span class="fr">LoLdle quotidien : un salon créé par partie</span><span class="en">Daily LoLdle: one channel created per game</span></figcaption></figure>
-    <figure><img src="images/commandlist.png" alt="Liste des commandes slash" loading="lazy"><figcaption><span class="fr">Commandes slash : modération, jeu, musique</span><span class="en">Slash commands: moderation, game, music</span></figcaption></figure>
-    <figure><img src="images/ban.png" alt="Log de sanction" loading="lazy"><figcaption><span class="fr">Log de sanction détaillé</span><span class="en">Detailed sanction log</span></figcaption></figure>
-    <figure><img src="images/welcome.png" alt="Règlement illustré" loading="lazy"><figcaption><span class="fr">Règlement illustré d'un serveur communautaire</span><span class="en">Illustrated rules of a community server</span></figcaption></figure>
-  </div>
+<section class="band" id="riot" style="background:#110e0f"><div class="wrap">
+  <h2><span class="fr">League of Legends et Twitch, <span class="r">branchés sur votre communauté</span></span><span class="en">League of Legends and Twitch, <span class="r">wired into your community</span></span></h2>
+  <div class="trio" id="trio"></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Captures / Screenshots"></div>
   <div class="galnav"><button id="gprev" aria-label="Précédent / Previous">←</button><button id="gnext" aria-label="Suivant / Next">→</button></div>
 </div></section>
 
-<section class="band" id="projets"><div class="wrap">
-  <h2><span class="fr">Autres projets</span><span class="en">Other projects</span></h2>
-  <div class="trio">
-    <div class="card"><span class="tag">Discord × Twitch</span><h3><span class="fr">Notifications de live</span><span class="en">Live notifications</span></h3><p><span class="fr">Le bot surveille le statut du streamer via l'API Twitch et, dès qu'il passe en live, poste une annonce et ping le rôle des abonnés aux notifications.</span><span class="en">The bot watches the streamer's status through the Twitch API and, the moment they go live, posts an announcement and pings the notification role.</span></p></div>
-    <div class="card"><span class="tag">Discord</span><h3><span class="fr">Serveur d'un streamer</span><span class="en">A streamer's server</span></h3><p><span class="fr">Mise en place complète d'un serveur communautaire : structure des salons, hiérarchie des rôles, permissions fines.</span><span class="en">Full setup of a community server: channel structure, role hierarchy, fine-grained permissions.</span></p></div>
-    <div class="card"><span class="tag">Minecraft 26.3</span><h3>BlockBlock</h3><p><span class="fr">Le bot d'Aera redéployé sur un nouveau serveur : nouvelle identité visuelle, rôles repris de l'existant sans doublons, boutique renommée, comptes liés et achats conservés. Charte de salons cohérente générée par le bot (compteurs, tickets, vocaux).</span><span class="en">Aera's bot redeployed on a new server: new branding, existing roles reused without duplicates, renamed shop, linked accounts and purchases kept. Consistent channel naming generated by the bot (counters, tickets, voice).</span></p></div>
-  </div>
-</div></section>
-
-<section class="band alt" id="offres"><div class="wrap">
+<section class="band" id="offres"><div class="wrap">
   <h2><span class="fr">Offres</span><span class="en">Services</span></h2>
-  <p class="lede"><span class="fr">Prix de départ indicatifs, devis précis après l'audit.</span><span class="en">Indicative starting prices, exact quote after the audit.</span></p>
+  <p class="lede"><span class="fr">Prix de départ indicatifs, devis précis après un premier échange.</span><span class="en">Indicative starting prices, exact quote after a first chat.</span></p>
   <div class="offers" id="offers"></div>
   <div class="steps" id="steps"></div>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
   <div>
-    <h2><span class="fr">Un audit gratuit de votre serveur</span><span class="en">A free audit of your server</span></h2>
-    <p class="lede"><span class="fr">Envoyez-moi le lien de votre serveur. Je reviens avec trois ou quatre améliorations concrètes et une maquette, sans engagement.</span><span class="en">Send me your server link. I'll come back with three or four concrete improvements and a mock-up, no commitment.</span></p>
+    <h2><span class="fr">Parlons de votre serveur</span><span class="en">Let's talk about your server</span></h2>
+    <p class="lede" style="color:#d9cfd0"><span class="fr">Envoyez-moi le lien de votre serveur et ce qui vous prend du temps. Je reviens avec un audit gratuit : trois ou quatre améliorations concrètes et une maquette.</span><span class="en">Send me your server link and what takes up your time. I'll come back with a free audit: three or four concrete improvements and a mock-up.</span></p>
   </div>
   <div class="cbox">
     <div class="row"><span>Discord</span><b>stup</b></div>
@@ -266,66 +241,101 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
     <div class="row"><span class="fr">Langues</span><span class="en">Languages</span><b><span class="fr">Français, anglais</span><span class="en">French, English</span></b></div>
   </div>
 </div></section>
-<footer>stup · <span class="fr">Serveurs et bots Discord</span><span class="en">Discord servers and bots</span></footer>
+<footer>© 2026 stup · <span class="fr">Bots et serveurs Discord sur mesure</span><span class="en">Custom Discord bots and servers</span></footer>
 
 <script>
 {
 const T=(fr,en)=>`<span class="fr">${fr}</span><span class="en">${en}</span>`;
-const figs=[["13 000+",T("lignes de code du bot","lines of bot code")],["25",T("commandes slash","slash commands")],["5",T("types de tickets","ticket types")],["11",T("salons de logs","log channels")]];
-document.getElementById('figs').innerHTML=figs.map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join('');
+const $=id=>document.getElementById(id);
 
-const feat=[
- [T("Tickets","Tickets"),T("Cinq types avec formulaire adapté, questions masquées si le compte est déjà lié, preuve jointe, logs complets.","Five types with a tailored form, questions hidden when the account is already linked, proof upload, full logs.")],
- [T("Modération","Moderation"),T("Ban, kick, mute temporaire, préban avec salon de contestation et ban automatique après 7 jours. Un modérateur ne peut pas sanctionner plus gradé que lui.","Ban, kick, temp mute, pre-ban with an appeal channel and automatic ban after 7 days. Moderators can't sanction anyone above their rank.")],
- [T("Boutique","Shop"),T("Paiement Stripe et paysafecard, numéro de commande, livraison automatique en jeu, suivi des revenus.","Stripe and paysafecard payments, order numbers, automatic in-game delivery, revenue tracking.")],
- [T("Liaison Discord ↔ jeu","Discord ↔ game link"),T("Code généré en jeu puis <code>/link</code> sur Discord : rôles Java / Bedrock, pseudo synchronisé, récompense donnée une seule fois.","Code generated in game, then <code>/link</code> on Discord: Java / Bedrock roles, synced nickname, one-time reward.")],
- [T("Giveaways","Giveaways"),T("Côté Discord ou Minecraft, tirage automatique à l'échéance, lot livré directement en jeu.","On Discord or Minecraft, automatic draw at the deadline, prize delivered straight in game.")],
- [T("Staff","Staff"),T("Candidatures par formulaire, réunions planifiées, chat staff relié au jeu.","Applications by form, scheduled meetings, staff chat bridged to the game.")],
- [T("Vie du serveur","Community"),T("Vocaux temporaires, concours d'invitations, compteurs de membres et de joueurs en ligne, statut du serveur en direct.","Temporary voice channels, invite contests, member and online-player counters, live server status.")],
- [T("Accueil","Onboarding"),T("Règlement à accepter par bouton, rôle automatique, message de bienvenue et remerciement des boosts.","Rules accepted with a button, auto role, welcome message and boost thank-you.")]
+$('figs').innerHTML=[["13 000+",T("lignes de code","lines of code")],["25",T("commandes slash","slash commands")],["549",T("membres sur Aera","members on Aera")],["4",T("API branchées","APIs wired in")]].map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join('');
+
+$('devcols').innerHTML=`<b>${T("Communauté","Community")}</b>`+[T("Tickets","Tickets"),T("Modération","Moderation"),T("Giveaways","Giveaways"),T("Vocaux temporaires","Temp voice")].map(x=>`<span class="dotl">${x}</span>`).join('')+`<b>${T("Relié au jeu","Linked to the game")}</b>`+[T("Boutique Stripe","Stripe shop"),T("Liaison de comptes","Account linking"),T("Statut du serveur","Server status"),T("Logs en jeu","In-game logs")].map(x=>`<span class="dotl">${x}</span>`).join('');
+
+const vsRows=[
+ [T("Fonctions","Features"),T("Des dizaines, dont la plupart inutiles chez vous","Dozens, most of them unused on your server"),T("Seulement celles dont vous avez besoin","Only the ones you need")],
+ [T("Identité","Identity"),T("Le nom et le logo de l'éditeur","The publisher's name and logo"),T("Votre nom, votre logo, vos couleurs","Your name, logo and colours")],
+ [T("Votre jeu, votre site","Your game, your site"),T("Rarement, ou par des intégrations génériques","Rarely, or through generic integrations"),T("Au cœur du projet : boutique, comptes liés, stats","At the core: shop, linked accounts, stats")],
+ [T("Évolutions","Changes"),T("Quand l'éditeur le décide","When the publisher decides"),T("Quand vous en avez besoin","When you need them")],
+ [T("Prix","Price"),T("Abonnement premium par serveur","Premium subscription per server"),T("Un prix fixe, suivi en option","A fixed price, optional maintenance")]
 ];
-document.getElementById('feat').innerHTML=feat.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('vs').innerHTML=`<div class="vsc them"><h3>${T("Bot tout-en-un","All-in-one bot")}</h3><dl>${vsRows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div><div class="vsc me"><h3>${T("Bot sur mesure","Custom bot")}</h3><dl>${vsRows.map(r=>`<dt>${r[0]}</dt><dd>${r[2]}</dd>`).join('')}</dl></div>`;
 
-const fl=[
+const ic={
+ ticket:'<path d="M3 8a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 1 0-4V5H3z"/><path d="M13 5v14"/>',
+ cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ live:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9v4l4-2z"/>',
+ gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C9 9 7 4 10 4s2 5 2 5 1-5 4-5-1 5-4 5"/>'
+};
+const row=(a,b)=>`<div class="mrow"><span>${a}</span><span>${b}</span></div>`;
+const tg=(a,on=1)=>`<div class="mrow"><span>${a}</span><span class="tog${on?'':' off'}"></span></div>`;
+const mods=[
+ ["ticket",T("Tickets et support","Tickets and support"),[T("Un bouton par type de demande","One button per request type"),T("Formulaire adapté au membre","Form adapted to the member"),T("Preuve jointe, logs, fermeture propre","Proof upload, logs, clean close")],T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
+  `<div class="t">${T("Support","Support")}</div><div class="dbtns" style="margin-top:0"><span class="db b">Support</span><span class="db b">${T("Signalement","Report")}</span><span class="db b">${T("Remboursement","Refund")}</span><span class="db">${T("Contestation","Appeal")}</span></div>`],
+ ["cart",T("Boutique reliée au jeu","Shop linked to the game"),[T("Paiement Stripe ou paysafecard","Stripe or paysafecard payment"),T("Livraison automatique en jeu","Automatic in-game delivery"),T("Relance 14 jours si le joueur est absent","Retried for 14 days if the player is away")],T("Livré pour Aera et BlockBlock","Delivered for Aera and BlockBlock"),
+  `<div class="t">${T("Nouvel achat","New purchase")}</div>${row(T("Commande","Order"),"AERA-7Q2MXD")}${row("Pack","Supernova · 19,99 €")}${row(T("Livraison","Delivery"),`<span style="color:#7fd3a1">${T("Créditée en jeu","Credited in game")}</span>`)}`],
+ ["link",T("Liaison de comptes","Account linking"),[T("Code en jeu puis /link sur Discord","Code in game, then /link on Discord"),T("Rôles et pseudo synchronisés","Synced roles and nickname"),T("Récompense donnée une seule fois","Reward given only once")],T("Livré pour Aera","Delivered for Aera"),
+  `<div class="t">/link 4821</div>${row(T("Compte","Account"),"Kaelys")}${row(T("Plateforme","Platform"),"Java")}${row(T("Rôles","Roles"),"Linked · Java")}`],
+ ["shield",T("Modération","Moderation"),[T("Sanctions temporaires qui expirent seules","Temp sanctions that expire by themselves"),T("Préban avec salon de contestation","Pre-ban with an appeal channel"),T("Personne ne sanctionne plus gradé que lui","Nobody can sanction a higher rank")],T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
+  `<div class="t">${T("Réglages","Settings")}</div>${tg(T("Préban + contestation","Pre-ban + appeal"))}${tg(T("Contrôle de hiérarchie","Hierarchy check"))}${tg(T("DM au membre sanctionné","DM to the member"))}${tg(T("Logs des commandes","Command logs"),0)}`],
+ ["live",T("Twitch et League of Legends","Twitch and League of Legends"),[T("Alerte de live avec ping du bon rôle","Go-live alert pinging the right role"),T("Stats Riot à la demande","Riot stats on demand"),T("Prédictions Twitch automatiques","Automatic Twitch predictions")],T("Livré pour un streamer","Delivered for a streamer"),
+  `<div class="t">${T("Live","Live")}</div>${row(T("Stream","Stream"),T("en live","live now"))}${row(T("Prédiction","Prediction"),T("Victoire ? ouverte","Win? open"))}${row("!KDA","7 / 2 / 11")}`],
+ ["gift",T("Giveaways et vie du serveur","Giveaways and community"),[T("Tirage automatique, lot livré en jeu","Automatic draw, prize delivered in game"),T("Vocaux temporaires, compteurs","Temp voice channels, counters"),T("Concours d'invitations, LoLdle quotidien","Invite contests, daily LoLdle")],T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
+  `<div class="t">Giveaway</div>${row(T("Lot","Prize"),T("4 000 Étoiles","4,000 Stars"))}${row(T("Gagnants","Winners"),"3")}${row(T("Fin","Ends"),T("dans 2 j","in 2 d"))}<div class="dbtns"><span class="db b">${T("Participer","Enter")}</span></div>`]
+];
+$('mods').innerHTML=mods.map(([i,h,l,f,m])=>`<article class="mod"><div><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div><h3>${h}</h3><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul><span class="for">${f}</span></div><div class="mini">${m}</div></article>`).join('');
+
+$('fl').innerHTML=[
  [T("Site boutique","Shop website"),T("Le joueur choisit un pack et saisit son pseudo.","The player picks a pack and enters their name.")],
- ["Stripe",T("Paiement sécurisé, le prix vient du bot, jamais du navigateur.","Secure payment; the price comes from the bot, never the browser.")],
- [T("Bot","Bot"),T("Vérifie la signature, bloque les doublons, attribue le numéro de commande.","Checks the signature, blocks duplicates, assigns the order number.")],
+ ["Stripe",T("Paiement ; le prix vient du bot, jamais du navigateur.","Payment; the price comes from the bot, never the browser.")],
+ ["Bot",T("Vérifie la signature, bloque les doublons, numérote la commande.","Checks the signature, blocks duplicates, numbers the order.")],
  [T("Pont WebSocket","WebSocket bridge"),T("Connexion authentifiée vers le serveur de jeu.","Authenticated link to the game server.")],
- [T("Plugin en jeu","Game plugin"),T("Crédite le joueur, ou garde un cadeau s'il est hors ligne.","Credits the player, or stores a gift if they're offline.")],
- ["Discord",T("Trace dans <code>#achat-boutique</code>, verte, orange ou rouge selon le résultat.","Log in <code>#achat-boutique</code>, green, orange or red depending on the outcome.")]
-];
-document.getElementById('fl').insertAdjacentHTML('beforeend',fl.map(([h,p])=>`<div class="st"><div class="dot"><i></i></div><h3>${h}</h3><p>${p}</p></div>`).join(''));
+ [T("Plugin en jeu","Game plugin"),T("Crédite le joueur, ou garde un cadeau s'il est hors ligne.","Credits the player, or keeps a gift if they're offline.")],
+ ["Discord",T("Trace dans <code>#achat-boutique</code>, couleur selon le résultat.","Log in <code>#achat-boutique</code>, coloured by outcome.")]
+].map(([h,p])=>`<div class="st"><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('guar').innerHTML=[
+ [T("Aucun achat perdu","No lost purchase"),T("Une livraison échouée est retentée toutes les 30 min pendant 14 jours.","A failed delivery is retried every 30 min for 14 days.")],
+ [T("Rien d'exécutable à distance","Nothing remotely executable"),T("Le bot n'envoie au jeu que des clés autorisées.","The bot only sends whitelisted keys to the game.")],
+ [T("Java et Bedrock","Java and Bedrock"),T("Pseudos Bedrock gérés de bout en bout.","Bedrock names handled end to end.")]
+].map(([h,p])=>`<div><h3 style="font-size:16px">${h}</h3><p>${p}</p></div>`).join('');
 
-const guar=[
- [T("Aucun achat perdu","No lost purchase"),T("Une livraison échouée est retentée toutes les 30 minutes pendant 14 jours.","A failed delivery is retried every 30 minutes for 14 days.")],
- [T("Rien d'exécutable à distance","Nothing remotely executable"),T("Le bot n'envoie au jeu que des clés autorisées, jamais une commande libre.","The bot only sends whitelisted keys to the game, never a free-form command.")],
- [T("Java et Bedrock","Java and Bedrock"),T("Pseudos Bedrock gérés de bout en bout, avec une aide affichée à l'achat.","Bedrock names handled end to end, with help shown at checkout.")]
-];
-document.getElementById('guar').innerHTML=guar.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('trio').innerHTML=[
+ ["Twitch × Riot API",T("Bot de stream LoL","LoL stream bot"),T("Pour un streamer League of Legends : <code>!stats</code> et <code>!KDA</code> en direct dans le chat, et <code>!predi on</code> qui détecte le début de partie toutes les 15 s, ouvre une prédiction Twitch puis la règle sur le résultat.","For a League of Legends streamer: live <code>!stats</code> and <code>!KDA</code> in chat, and <code>!predi on</code>, which detects the game start every 15 s, opens a Twitch prediction and settles it on the result.")],
+ ["discord.js × Riot × Twitch",T("Bot Discord d'un streamer","A streamer's Discord bot"),T("Un seul service en ligne 24 h/24 : tickets par boutons et formulaires, LoLdle quotidien remis à zéro à minuit, stats Riot, alerte de live Twitch, sanctions temporaires avec logs et DM.","One always-on service: tickets with buttons and forms, daily LoLdle reset at midnight, Riot stats, Twitch go-live alert, temp sanctions with logs and DMs.")],
+ ["Riot API · Python · React","outdiff.lol",T("Un coach qui analyse les parties LoL et montre ce qui coûte des games. Son Discord rassemble avis, suggestions et clips, et le staff reçoit des alertes de santé du site et de la clé Riot, avec la marche à suivre.","A coach that analyses LoL games and shows what loses them. Its Discord gathers reviews, suggestions and clips, and staff get health alerts for the site and the Riot key, with the fix to apply.")]
+].map(([t,h,p])=>`<div class="card"><span class="tag">${t}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+$('gal').innerHTML=[
+ ["tickets.png",T("Panneau de tickets du bot streamer","The streamer bot's ticket panel")],
+ ["loldle.png",T("LoLdle quotidien : un salon créé par partie","Daily LoLdle: one channel created per game")],
+ ["commandlist.png",T("Commandes slash : modération, jeu, musique","Slash commands: moderation, game, music")],
+ ["ban.png",T("Log de sanction détaillé","Detailed sanction log")],
+ ["welcome.png",T("Règlement illustré d'un serveur communautaire","Illustrated rules of a community server")]
+].map(([f,c])=>`<figure><img src="images/${f}" alt="" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 
 const offers=[
- [T("Setup serveur","Server setup"),"60 €","",[T("Catégories et salons","Categories and channels"),T("Rôles et permissions","Roles and permissions"),T("Onboarding et règlement","Onboarding and rules"),T("Bots publics configurés","Public bots configured")],0],
- [T("Bot sur mesure","Custom bot"),"150 €","",[T("Tickets, modération, logs","Tickets, moderation, logs"),T("Panneaux à boutons et formulaires","Button panels and forms"),T("Aux couleurs du serveur","In your server's branding"),T("Hébergement et mise en ligne","Hosting and deployment")],1],
- [T("Liaison jeu et boutique","Game link and shop"),"400 €","",[T("Paiement Stripe","Stripe payments"),T("Livraison automatique en jeu","Automatic in-game delivery"),T("Liaison des comptes","Account linking"),T("Minecraft, API Riot, Twitch","Minecraft, Riot API, Twitch")],0],
- [T("Suivi","Maintenance"),"20 €",T(" / mois"," / month"),[T("Mises à jour du bot","Bot updates"),T("Nouvelles commandes","New commands"),T("Surveillance et correctifs","Monitoring and fixes"),T("Support prioritaire","Priority support")],0]
+ [T("Setup serveur","Server setup"),"60 €","",[T("Catégories et salons","Categories and channels"),T("Rôles et permissions","Roles and permissions"),T("Onboarding et règlement","Onboarding and rules")],0],
+ [T("Bot sur mesure","Custom bot"),"150 €","",[T("Les modules qu'il vous faut","The modules you need"),T("À votre nom et vos couleurs","Your name and colours"),T("Hébergement et mise en ligne","Hosting and deployment")],1],
+ [T("Liaison jeu et boutique","Game link and shop"),"400 €","",[T("Paiement Stripe, livraison en jeu","Stripe payment, in-game delivery"),T("Comptes liés","Linked accounts"),T("Minecraft, API Riot, Twitch","Minecraft, Riot API, Twitch")],0],
+ [T("Suivi","Maintenance"),"20 €",T(" / mois"," / month"),[T("Mises à jour et correctifs","Updates and fixes"),T("Nouvelles commandes","New commands"),T("Support prioritaire","Priority support")],0]
 ];
-document.getElementById('offers').innerHTML=offers.map(([h,p,u,l,hi])=>`<div class="offer${hi?' hi':''}"><h3>${h}</h3><div class="price"><small>${T("dès ","from ")}</small>${p}<small>${u}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-
-const steps=[
- [T("Audit","Audit"),T("Je parcours votre serveur et liste ce qui freine votre staff et vos membres.","I go through your server and list what slows down your staff and members.")],
- [T("Maquette","Mock-up"),T("Structure et panneaux proposés avant d'écrire une ligne de code.","Structure and panels proposed before any code is written.")],
+$('offers').innerHTML=offers.map(([h,p,u,l,hi])=>`<div class="offer${hi?' hi':''}"><h3>${h}</h3><div class="price"><small>${T("dès ","from ")}</small>${p}<small>${u}</small></div><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('steps').innerHTML=[
+ [T("Audit","Audit"),T("Je parcours votre serveur et liste ce qui freine votre staff et vos membres.","I go through your server and list what slows your staff and members down.")],
+ [T("Maquette","Mock-up"),T("Les panneaux et commandes proposés, avant la moindre ligne de code.","Panels and commands proposed before any code is written.")],
  [T("Livraison","Delivery"),T("Mise en place sur votre serveur, testée avec votre équipe.","Set up on your server and tested with your team.")],
- [T("Suivi","Follow-up"),T("Documentation, passation au staff, et évolutions si besoin.","Documentation, staff handover, and changes when needed.")]
-];
-document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+ [T("Suivi","Follow-up"),T("Documentation, passation au staff, évolutions si besoin.","Documentation, staff handover, changes when needed.")]
+].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
-const gal=document.getElementById('gal');
+const gal=$('gal');
 const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*((f?f.offsetWidth:400)+14),behavior:'smooth'});};
-document.getElementById('gprev').addEventListener('click',()=>step(-1));
-document.getElementById('gnext').addEventListener('click',()=>step(1));
+$('gprev').addEventListener('click',()=>step(-1));
+$('gnext').addEventListener('click',()=>step(1));
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}if(e.key==='ArrowRight'){e.preventDefault();step(1);}});
 
-const root=document.documentElement,bf=document.getElementById('l-fr'),be=document.getElementById('l-en');
+const root=document.documentElement,bf=$('l-fr'),be=$('l-en');
 const setLang=l=>{root.dataset.lang=l;root.lang=l;bf.setAttribute('aria-pressed',l==='fr');be.setAttribute('aria-pressed',l==='en');};
 bf.addEventListener('click',()=>{setLang('fr');history.replaceState(null,'',location.pathname+location.search);});
 be.addEventListener('click',()=>{setLang('en');location.hash='en';});
