@@ -99,7 +99,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offse
 .chk{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
 .chk li{display:flex;gap:10px;margin-bottom:8px}
 .chk li::before{content:"";flex:none;width:14px;height:8px;border-left:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(-45deg);margin-top:5px}
-.for{display:inline-block;font-size:13px;color:var(--mute);margin-top:6px}
+.for{display:block;font-size:13px;color:var(--mute);margin-top:6px}
 .mini{background:#110f26;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px}
 .mini .t{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .mini .t::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc)}
@@ -140,12 +140,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offse
 .demo{margin:24px 0 0;background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--glow)}
 .demo video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#110f26}
 .demo figcaption{color:var(--mute);font-size:14.5px;padding:12px 8px 4px}
-.shot{display:grid;gap:8px;height:250px;margin-bottom:16px}
-.shot.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.shot img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#110f26}
-.shot.rows{grid-template-rows:1.15fr 1fr}
-.shot.rows img{object-fit:contain;padding:6px;image-rendering:pixelated}
-.shot .stage{object-position:50% 66%}
+.mods.sys{margin-top:16px}
+.mini img{display:block;width:100%;border-radius:8px}
+.mini img.px{image-rendering:pixelated;border-radius:4px;margin:8px 0 0}
+.mini .stage{height:300px;object-fit:cover;object-position:50% 60%}
+.mini.pic{padding:6px}
+.vote{margin-bottom:9px}
+.vote div{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.vote div>span:last-child{color:var(--mute)}
+.sys .mrow>span:first-child span{color:inherit}
+.vote i{display:block;height:7px;border-radius:9px;background:linear-gradient(90deg,var(--acc) var(--v),#2a2552 var(--v))}
+.wide{margin-top:16px;padding:12px}
+.wide>img{display:block;width:100%;aspect-ratio:20/3;min-height:150px;object-fit:cover;object-position:74% 50%;border-radius:10px}
+.wide .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 32px;padding:18px 10px 10px}
+.wide .chk{margin-top:4px}
 .card .chk{color:var(--ink)}
 .state{display:block;font-size:13px;color:var(--mute);margin-top:12px}
 
@@ -166,6 +174,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offse
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
 
 @media(max-width:1080px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.mod{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.wide .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero,.case,.contact .wrap{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.dev{transform:none}}
 @media(max-width:720px){.links{display:none}.lang{margin-left:auto}.vs,.mods{grid-template-columns:minmax(0,1fr)}.flow,.guar,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.fig:nth-child(3){border-left:0;padding-left:0}.offers,.flow,.guar,.steps{grid-template-columns:minmax(0,1fr)}.vsc dl{grid-template-columns:minmax(0,1fr);gap:2px}.vsc dd{margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr)}}
@@ -240,7 +249,12 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
     <video controls muted playsinline preload="none" poster="images/discord-minecraft-demo.jpg" aria-label="Discord × Minecraft demo / Démo Discord × Minecraft"><source src="videos/discord-minecraft-demo.mp4" type="video/mp4"></video>
     <figcaption><span class="fr">Filmé sur le serveur, 26 secondes, sans son : un message dans chaque sens, puis un objet et un inventaire montrés sur Discord.</span><span class="en">Filmed on the server, 26 seconds, no sound: a message each way, then an item and an inventory shown on Discord.</span></figcaption>
   </figure>
-  <div class="trio" id="bb"></div>
+  <div class="mods sys" id="bb"></div>
+  <div class="card wide">
+    <img src="images/cosmetics-parade.jpg" alt="Five 3D cosmetic outfits in game / Cinq tenues de cosmétiques 3D en jeu" loading="lazy">
+    <div class="in" id="cosm"></div>
+  </div>
+  <p class="sample"><span class="fr">Aussi développés : votes, classements et récap de la semaine sur Discord (en service), outils du staff avec journal d'audit, et combats de compagnons au tour par tour (tous deux en test). Pseudos et chiffres des maquettes fictifs.</span><span class="en">Also built: votes, leaderboards and a weekly recap on Discord (in service), staff tools with an audit log, and turn-based pet battles (both in testing). Names and numbers in the mock-ups are made up.</span></p>
 </div></section>
 
 <section class="band" id="riot" style="background:rgba(120,100,255,.04)"><div class="wrap">
@@ -335,12 +349,20 @@ $('trio').innerHTML=[
  ["Riot API · Python · React","outdiff.lol",T("Un coach qui analyse les parties LoL et montre ce qui coûte des games. Son Discord rassemble avis, suggestions et clips, et le staff reçoit des alertes de santé du site et de la clé Riot, avec la marche à suivre.","A coach that analyses LoL games and shows what loses them. Its Discord gathers reviews, suggestions and clips, and staff get health alerts for the site and the Riot key, with the fix to apply.")]
 ].map(([t,h,p])=>`<div class="card"><span class="tag">${t}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 
+const vote=(n,v)=>`<div class="vote"><div><span>${n}</span><span>${v} %</span></div><i style="--v:${v}%"></i></div>`;
 const bb=[
- ['<div class="shot rows"><img src="images/player-list.png" alt="Player list / Liste des joueurs" loading="lazy"><img src="images/inventory.png" alt="Inventory / Inventaire" loading="lazy"></div>',"Discord × Minecraft",T("Le jeu visible sur Discord","The game, visible on Discord"),[T("Chat commun entre le jeu et Discord","One chat shared by the game and Discord"),T("Objets, inventaires et joueurs dessinés comme en jeu","Items, inventories and players drawn as in game"),T("Votes, classements et récap de la semaine","Votes, leaderboards and weekly recap")],T("En service. Pseudos fictifs sur ces images.","In service. Made-up names in these images.")],
- ['<div class="shot two"><img src="images/cosmetic-dragon-wings.png" alt="Dragon wings / Ailes de dragon" loading="lazy"><img src="images/cosmetic-cape.png" alt="Cape" loading="lazy"></div>',"Java · Paper · Folia",T("Plugins de jeu sur mesure","Custom gameplay plugins"),[T("Duels, classement et tournois","Duels, ranked play and tournaments"),T("Cosmétiques en 3D à collectionner","Collectible 3D cosmetics"),T("Events votés par les joueurs","Events voted by the players")],T("Duels en service, cosmétiques 3D et events en test.","Duels in service, 3D cosmetics and events in testing.")],
- ['<div class="shot"><img class="stage" src="images/tiktok-live-stage.jpg" alt="TikTok LIVE stage / Scène du live TikTok" loading="lazy"></div>',"TikTok LIVE · Node.js · 3D",T("Un live auquel le chat joue","A live show the chat can play"),[T("Un pseudo dans le chat, le personnage arrive sur scène","Type a name in chat, the character walks on stage"),T("Courses, votes et boss","Races, votes and a boss fight"),T("Chaque skin validé avant d'apparaître","Every skin approved before it appears")],T("Prototype fonctionnel, pas encore utilisé en live.","Working prototype, not yet used in a live show.")]
+ ["Discord · /profil",T("Le profil complet d'un joueur","A player's full profile"),[T("Grade, temps de jeu, argent, votes et métiers","Rank, playtime, money, votes and jobs"),T("Classeur de cosmétiques dessiné par le bot","Cosmetics binder drawn by the bot"),T("Marche même si le joueur est hors ligne","Works even when the player is offline")],T("En service","In service"),
+  `<div class="mini"><div class="t">PixelMira ▸ ${T("Cosmétiques","Cosmetics")}</div>${row(T("Grade","Rank"),"Legend")}${row(T("Temps de jeu","Playtime"),T("6 j 4 h","6 d 4 h"))}${row(T("Classeur","Binder"),"96 / 184")}<img class="px" src="images/collection-binder.png" alt="Binder / Classeur" loading="lazy"><div class="dbtns"><span class="db">◀</span><span class="db">5/5</span><span class="db">▶</span></div></div>`],
+ [T("Plugin · Duels","Plugin · Duels"),T("Duels, classé et tournois","Duels, ranked and tournaments"),[T("1v1 et 2v2, kits personnalisés","1v1 and 2v2, custom kits"),T("Divisions, mises et paris en argent du jeu","Divisions, stakes and bets in game money"),T("Arènes réparées toutes seules après chaque match","Arenas repair themselves after each match")],T("En service","In service"),
+  `<div class="mini"><div class="t">Orbit_Fox vs NorthCube</div>${row("Mode",T("Classé 1v1","Ranked 1v1"))}${row("Division",T("Or","Gold"))}${row(T("Arène","Arena"),"Jungle")}${row(T("Spectateurs","Spectators"),"12")}<div class="dbtns"><span class="db b">${T("Regarder","Watch")}</span></div></div>`],
+ [T("Plugin + bot · Events","Plugin + bot · Events"),T("Des events qui se lancent tout seuls","Events that run themselves"),[T("Vote en jeu et sur Discord, une voix par joueur","Vote in game and on Discord, one vote per player"),T("Spleef, cache-cache, KOTH, labyrinthe, concours de build…","Spleef, hide-and-seek, KOTH, maze, build contest…"),T("Récompenses et résumé Discord automatiques","Automatic rewards and Discord recap")],T("En test","In testing"),
+  `<div class="mini"><div class="t">${T("Vote : samedi soir","Vote: Saturday night")}</div>${vote(T("Cache-cache","Hide-and-seek"),46)}${vote("Spleef",31)}${vote("KOTH",23)}<div class="dbtns"><span class="db b">${T("Voter","Vote")}</span><span class="db">${T("Calendrier","Calendar")}</span></div></div>`],
+ ["TikTok LIVE · 3D",T("Un live auquel le chat joue","A live show the chat can play"),[T("Un pseudo dans le chat, le personnage arrive sur scène","Type a name in chat, the character walks on stage"),T("Courses, votes et boss","Races, votes and a boss fight"),T("Chaque skin validé avant d'apparaître","Every skin approved before it appears")],T("Prototype fonctionnel, pas encore utilisé en live","Working prototype, not yet used in a live show"),
+  `<div class="mini pic"><img class="stage" src="images/tiktok-live-stage.jpg" alt="TikTok LIVE stage / Scène du live TikTok" loading="lazy"></div>`]
 ];
-$('bb').innerHTML=bb.map(([s,t,h,l,e])=>`<div class="card">${s}<span class="tag">${t}</span><h3>${h}</h3><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul><span class="state">${e}</span></div>`).join('');
+const chk=l=>`<ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('bb').innerHTML=bb.map(([t,n,l,e,m])=>`<article class="mod"><div><span class="tag">${t}</span><h3>${n}</h3>${chk(l)}<span class="for">${e}</span></div>${m}</article>`).join('');
+$('cosm').innerHTML=`<div><span class="tag">${T("Plugin · Cosmétiques","Plugin · Cosmetics")}</span><h3>${T("Des cosmétiques 3D à collectionner","3D cosmetics to collect")}</h3><span class="for">${T("Première version en service, objets 3D en test","First version in service, 3D items in testing")}</span></div>${chk([T("Tenues, titres, auras et effets de kill","Outfits, titles, auras and kill effects"),T("Boosters, cartes à retourner et séries saisonnières","Boosters, cards to flip and seasonal series"),T("Les doublons s'échangent contre de nouveaux boosters","Duplicates trade in for new boosters")])}`;
 
 $('gal').innerHTML=[
  ["tickets.png",T("Panneau de tickets du bot streamer","The streamer bot's ticket panel")],
