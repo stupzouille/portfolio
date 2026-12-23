@@ -81,14 +81,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offse
 .sample{color:var(--mute);font-size:13px;margin-top:14px}
 
 /* comparison */
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
-.vsc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.vsc.me{box-shadow:var(--glow);border-color:transparent;background:linear-gradient(180deg,#211c47,var(--card))}
-.vsc h3{margin-bottom:12px}
-.vsc dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0}
-.vsc dt{color:var(--mute);font-size:14px}
-.vsc dd{margin:0}
-.vsc.them dd{color:#c3bde0}
 
 /* modules */
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
@@ -178,6 +170,8 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 @media(max-width:900px){.hero,.case,.contact .wrap{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.dev{transform:none}}
 @media(max-width:720px){.links{display:none}.lang{margin-left:auto}.vs,.mods{grid-template-columns:minmax(0,1fr)}.flow,.guar,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.fig:nth-child(3){border-left:0;padding-left:0}.offers,.flow,.guar,.steps{grid-template-columns:minmax(0,1fr)}.vsc dl{grid-template-columns:minmax(0,1fr);gap:2px}.vsc dd{margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr)}}
+.mod p{color:#c3bde0;font-size:15px;margin:8px 0 4px}
+@media(max-width:720px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.st{padding:12px}}
 </style>
 </head>
 <body>
@@ -195,7 +189,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 <header class="band glowbg" id="top"><div class="wrap hero">
   <div>
     <h1><span class="fr">Un bot Discord <span class="r">fait pour votre serveur.</span></span><span class="en">A Discord bot <span class="r">made for your server.</span></span></h1>
-    <p class="lede" style="margin-top:18px"><span class="fr">Pas un bot générique à 150 fonctions : seulement ce dont votre communauté a besoin, à votre nom, relié à votre jeu, votre boutique ou votre stream.</span><span class="en">Not a generic bot with 150 features: only what your community needs, under your name, linked to your game, your shop or your stream.</span></p>
+    <p class="lede" style="margin-top:18px"><span class="fr">Seulement ce dont votre communauté a besoin, à votre nom, relié à votre jeu, votre boutique ou votre stream.</span><span class="en">Only what your community needs, under your name, linked to your game, your shop or your stream.</span></p>
     <div class="cta"><a class="btn" href="#contact"><span class="fr">Parler de mon projet</span><span class="en">Talk about my project</span> →</a><a class="btn ghost" href="#aera"><span class="fr">Voir une réalisation</span><span class="en">See a project</span></a></div>
     <div class="figs" id="figs"></div>
   </div>
@@ -215,15 +209,9 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
   </div>
 </div></header>
 
-<section class="band"><div class="wrap">
-  <h2><span class="fr">Tout-en-un ou <span class="r">sur mesure</span> ?</span><span class="en">All-in-one or <span class="r">custom-made</span>?</span></h2>
-  <p class="lede"><span class="fr">Les gros bots publics sont parfaits pour démarrer. Quand votre serveur a un jeu, une boutique ou un staff à outiller, un bot à vous va plus loin.</span><span class="en">Big public bots are great to get started. Once your server has a game, a shop or a staff to equip, a bot of your own goes further.</span></p>
-  <div class="vs" id="vs"></div>
-</div></section>
-
 <section class="band glowbg" id="modules" style="background-color:rgba(120,100,255,.04)"><div class="wrap">
   <h2><span class="fr">Des modules déjà éprouvés, <span class="r">assemblés pour vous</span></span><span class="en">Proven modules, <span class="r">put together for you</span></span></h2>
-  <p class="lede"><span class="fr">Chaque module ci-dessous tourne déjà sur un vrai serveur. Votre bot reprend ceux qu'il vous faut, adaptés à vos règles, et j'écris le reste.</span><span class="en">Every module below already runs on a real server. Your bot takes the ones you need, adapted to your rules, and I write the rest.</span></p>
+  <p class="lede"><span class="fr">Ils tournent déjà sur de vrais serveurs. Prenez ceux qu'il vous faut.</span><span class="en">Already running on real servers. Take the ones you need.</span></p>
   <div class="mods" id="mods"></div>
   <p class="sample"><span class="fr">Pseudos et numéros des maquettes fictifs.</span><span class="en">Names and numbers in the mock-ups are made up.</span></p>
 </div></section>
@@ -232,7 +220,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
   <div>
     <span class="tag"><span class="fr">Réalisation</span><span class="en">Case study</span></span>
     <h2>Aera, <span class="fr">serveur Minecraft</span><span class="en">a Minecraft server</span></h2>
-    <p class="lede"><span class="fr">Serveur Discord et bot construits de zéro pour une communauté Java et Bedrock de 549 membres et 34 boosts. Le même bot a ensuite été adapté à un second serveur, BlockBlock, sans perdre comptes liés ni achats.</span><span class="en">Discord server and bot built from scratch for a Java and Bedrock community of 549 members and 34 boosts. The same bot was later adapted to a second server, BlockBlock, keeping linked accounts and purchases.</span></p>
+    <p class="lede"><span class="fr">Serveur Discord et bot construits de zéro pour 549 membres, puis adaptés à un second serveur.</span><span class="en">Discord server and bot built from scratch for 549 members, then adapted to a second server.</span></p>
     <div class="pills"><span>Node.js</span><span>discord.js v14</span><span>Stripe</span><span>WebSocket</span><span>SQLite</span><span><span class="fr">Plugin Paper/Folia</span><span class="en">Paper/Folia plugin</span></span></div>
   </div>
   <div>
@@ -247,14 +235,14 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
   <p class="lede"><span class="fr">Développés pour BlockBlock, le serveur Minecraft Java et Bedrock que je gère.</span><span class="en">Built for BlockBlock, the Java and Bedrock Minecraft server I run.</span></p>
   <figure class="demo">
     <video controls muted playsinline preload="none" poster="images/discord-minecraft-demo.jpg" aria-label="Discord × Minecraft demo / Démo Discord × Minecraft"><source src="videos/discord-minecraft-demo.mp4" type="video/mp4"></video>
-    <figcaption><span class="fr">Filmé sur le serveur, 26 secondes, sans son : un message dans chaque sens, puis un objet et un inventaire montrés sur Discord.</span><span class="en">Filmed on the server, 26 seconds, no sound: a message each way, then an item and an inventory shown on Discord.</span></figcaption>
+    <figcaption><span class="fr">Filmé sur le serveur, 26 secondes, sans son.</span><span class="en">Filmed on the server, 26 seconds, no sound.</span></figcaption>
   </figure>
   <div class="mods sys" id="bb"></div>
   <div class="card wide">
     <img src="images/cosmetics-parade.jpg" alt="Five 3D cosmetic outfits in game / Cinq tenues de cosmétiques 3D en jeu" loading="lazy">
     <div class="in" id="cosm"></div>
   </div>
-  <p class="sample"><span class="fr">Aussi développés : votes, classements et récap de la semaine sur Discord (en service), outils du staff avec journal d'audit, et combats de compagnons au tour par tour (tous deux en test). Pseudos et chiffres des maquettes fictifs.</span><span class="en">Also built: votes, leaderboards and a weekly recap on Discord (in service), staff tools with an audit log, and turn-based pet battles (both in testing). Names and numbers in the mock-ups are made up.</span></p>
+  <p class="sample"><span class="fr">Pseudos et chiffres des maquettes fictifs.</span><span class="en">Names and numbers in the mock-ups are made up.</span></p>
 </div></section>
 
 <section class="band" id="riot" style="background:rgba(120,100,255,.04)"><div class="wrap">
@@ -266,7 +254,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 
 <section class="band" id="offres"><div class="wrap">
   <h2><span class="fr">Offres</span><span class="en">Services</span></h2>
-  <p class="lede"><span class="fr">Prix de départ indicatifs, devis précis après un premier échange. Je travaille à distance, avec des clients de tous pays.</span><span class="en">Indicative starting prices, exact quote after a first chat. I work remotely, with clients in any country.</span></p>
+  <p class="lede"><span class="fr">Prix de départ, devis précis après un premier échange. À distance, partout dans le monde.</span><span class="en">Starting prices, exact quote after a first chat. Remote, worldwide.</span></p>
   <div class="offers" id="offers"></div>
   <div class="steps" id="steps"></div>
 </div></section>
@@ -274,7 +262,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <h2><span class="fr">Parlons de votre serveur</span><span class="en">Let's talk about your server</span></h2>
-    <p class="lede" style="color:#d6d0f0"><span class="fr">Envoyez-moi le lien de votre serveur et ce qui vous prend du temps. Je reviens avec un audit gratuit : trois ou quatre améliorations concrètes et une maquette.</span><span class="en">Send me your server link and what takes up your time. I'll come back with a free audit: three or four concrete improvements and a mock-up.</span></p>
+    <p class="lede" style="color:#d6d0f0"><span class="fr">Envoyez-moi le lien de votre serveur : je reviens avec un audit gratuit et une maquette.</span><span class="en">Send me your server link: I'll come back with a free audit and a mock-up.</span></p>
   </div>
   <div class="cbox">
     <div class="row"><span>Discord</span><b>stupzer</b></div>
@@ -294,15 +282,6 @@ $('figs').innerHTML=[["13 000+",T("lignes de code","lines of code")],["25",T("co
 
 $('devcols').innerHTML=`<b>${T("Communauté","Community")}</b>`+[T("Tickets","Tickets"),T("Modération","Moderation"),T("Giveaways","Giveaways"),T("Vocaux temporaires","Temp voice")].map(x=>`<span class="dotl">${x}</span>`).join('')+`<b>${T("Relié au jeu","Linked to the game")}</b>`+[T("Boutique Stripe","Stripe shop"),T("Liaison de comptes","Account linking"),T("Statut du serveur","Server status"),T("Logs en jeu","In-game logs")].map(x=>`<span class="dotl">${x}</span>`).join('');
 
-const vsRows=[
- [T("Fonctions","Features"),T("Des dizaines, dont la plupart inutiles chez vous","Dozens, most of them unused on your server"),T("Seulement celles dont vous avez besoin","Only the ones you need")],
- [T("Identité","Identity"),T("Le nom et le logo de l'éditeur","The publisher's name and logo"),T("Votre nom, votre logo, vos couleurs","Your name, logo and colours")],
- [T("Votre jeu, votre site","Your game, your site"),T("Rarement, ou par des intégrations génériques","Rarely, or through generic integrations"),T("Au cœur du projet : boutique, comptes liés, stats","At the core: shop, linked accounts, stats")],
- [T("Évolutions","Changes"),T("Quand l'éditeur le décide","When the publisher decides"),T("Quand vous en avez besoin","When you need them")],
- [T("Prix","Price"),T("Abonnement premium par serveur","Premium subscription per server"),T("Un prix fixe, suivi en option","A fixed price, optional maintenance")]
-];
-$('vs').innerHTML=`<div class="vsc them"><h3>${T("Bot tout-en-un","All-in-one bot")}</h3><dl>${vsRows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div><div class="vsc me"><h3>${T("Bot sur mesure","Custom bot")}</h3><dl>${vsRows.map(r=>`<dt>${r[0]}</dt><dd>${r[2]}</dd>`).join('')}</dl></div>`;
-
 const ic={
  ticket:'<path d="M3 8a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 1 0-4V5H3z"/><path d="M13 5v14"/>',
  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
@@ -314,55 +293,43 @@ const ic={
 const row=(a,b)=>`<div class="mrow"><span>${a}</span><span>${b}</span></div>`;
 const tg=(a,on=1)=>`<div class="mrow"><span>${a}</span><span class="tog${on?'':' off'}"></span></div>`;
 const mods=[
- ["ticket",T("Tickets et support","Tickets and support"),[T("Un bouton par type de demande","One button per request type"),T("Formulaire adapté au membre","Form adapted to the member"),T("Preuve jointe, logs, fermeture propre","Proof upload, logs, clean close")],T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
+ ["ticket",T("Tickets et support","Tickets and support"),T("Un bouton par demande, un formulaire, des logs propres.","One button per request, a form, clean logs."),T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
   `<div class="t">${T("Support","Support")}</div><div class="dbtns" style="margin-top:0"><span class="db b">Support</span><span class="db b">${T("Signalement","Report")}</span><span class="db b">${T("Remboursement","Refund")}</span><span class="db">${T("Contestation","Appeal")}</span></div>`],
- ["cart",T("Boutique reliée au jeu","Shop linked to the game"),[T("Paiement Stripe ou paysafecard","Stripe or paysafecard payment"),T("Livraison automatique en jeu","Automatic in-game delivery"),T("Relance 14 jours si le joueur est absent","Retried for 14 days if the player is away")],T("Livré pour Aera et BlockBlock","Delivered for Aera and BlockBlock"),
+ ["cart",T("Boutique reliée au jeu","Shop linked to the game"),T("Payé sur le site, livré en jeu automatiquement.","Paid on the website, delivered in game automatically."),T("Livré pour Aera et BlockBlock","Delivered for Aera and BlockBlock"),
   `<div class="t">${T("Nouvel achat","New purchase")}</div>${row(T("Commande","Order"),"AERA-7Q2MXD")}${row("Pack","Supernova · 19,99 €")}${row(T("Livraison","Delivery"),`<span style="color:#7fd3a1">${T("Créditée en jeu","Credited in game")}</span>`)}`],
- ["link",T("Liaison de comptes","Account linking"),[T("Code en jeu puis /link sur Discord","Code in game, then /link on Discord"),T("Rôles et pseudo synchronisés","Synced roles and nickname"),T("Récompense donnée une seule fois","Reward given only once")],T("Livré pour Aera","Delivered for Aera"),
+ ["link",T("Liaison de comptes","Account linking"),T("Un code en jeu, et les rôles se synchronisent.","One code in game, and roles stay in sync."),T("Livré pour Aera","Delivered for Aera"),
   `<div class="t">/link 4821</div>${row(T("Compte","Account"),"Kaelys")}${row(T("Plateforme","Platform"),"Java")}${row(T("Rôles","Roles"),"Linked · Java")}`],
- ["shield",T("Modération","Moderation"),[T("Sanctions temporaires qui expirent seules","Temp sanctions that expire by themselves"),T("Préban avec salon de contestation","Pre-ban with an appeal channel"),T("Personne ne sanctionne plus gradé que lui","Nobody can sanction a higher rank")],T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
+ ["shield",T("Modération","Moderation"),T("Sanctions temporaires, contestations et hiérarchie respectée.","Temporary sanctions, appeals and a rank check."),T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
   `<div class="t">${T("Réglages","Settings")}</div>${tg(T("Préban + contestation","Pre-ban + appeal"))}${tg(T("Contrôle de hiérarchie","Hierarchy check"))}${tg(T("DM au membre sanctionné","DM to the member"))}${tg(T("Logs des commandes","Command logs"),0)}`],
- ["live",T("Twitch et League of Legends","Twitch and League of Legends"),[T("Alerte de live avec ping du bon rôle","Go-live alert pinging the right role"),T("Stats Riot à la demande","Riot stats on demand"),T("Prédictions Twitch automatiques","Automatic Twitch predictions")],T("Livré pour un streamer","Delivered for a streamer"),
+ ["live",T("Twitch et League of Legends","Twitch and League of Legends"),T("Alertes de live, stats Riot et prédictions automatiques.","Go-live alerts, Riot stats and automatic predictions."),T("Livré pour un streamer","Delivered for a streamer"),
   `<div class="t">${T("Live","Live")}</div>${row(T("Stream","Stream"),T("en live","live now"))}${row(T("Prédiction","Prediction"),T("Victoire ? ouverte","Win? open"))}${row("!KDA","7 / 2 / 11")}`],
- ["gift",T("Giveaways et vie du serveur","Giveaways and community"),[T("Tirage automatique, lot livré en jeu","Automatic draw, prize delivered in game"),T("Vocaux temporaires, compteurs","Temp voice channels, counters"),T("Concours d'invitations, LoLdle quotidien","Invite contests, daily LoLdle")],T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
+ ["gift",T("Giveaways et vie du serveur","Giveaways and community"),T("Tirage automatique, lot livré en jeu.","Automatic draw, prize delivered in game."),T("Livré pour Aera et un streamer","Delivered for Aera and a streamer"),
   `<div class="t">Giveaway</div>${row(T("Lot","Prize"),T("4 000 Étoiles","4,000 Stars"))}${row(T("Gagnants","Winners"),"3")}${row(T("Fin","Ends"),T("dans 2 j","in 2 d"))}<div class="dbtns"><span class="db b">${T("Participer","Enter")}</span></div>`]
 ];
-$('mods').innerHTML=mods.map(([i,h,l,f,m])=>`<article class="mod"><div><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div><h3>${h}</h3><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul><span class="for">${f}</span></div><div class="mini">${m}</div></article>`).join('');
+$('mods').innerHTML=mods.map(([i,h,l,f,m])=>`<article class="mod"><div><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div><h3>${h}</h3><p>${l}</p><span class="for">${f}</span></div><div class="mini">${m}</div></article>`).join('');
 
-$('fl').innerHTML=[
- [T("Site boutique","Shop website"),T("Le joueur choisit un pack et saisit son pseudo.","The player picks a pack and enters their name.")],
- ["Stripe",T("Paiement ; le prix vient du bot, jamais du navigateur.","Payment; the price comes from the bot, never the browser.")],
- ["Bot",T("Vérifie la signature, bloque les doublons, numérote la commande.","Checks the signature, blocks duplicates, numbers the order.")],
- [T("Pont WebSocket","WebSocket bridge"),T("Connexion authentifiée vers le serveur de jeu.","Authenticated link to the game server.")],
- [T("Plugin en jeu","Game plugin"),T("Crédite le joueur, ou garde un cadeau s'il est hors ligne.","Credits the player, or keeps a gift if they're offline.")],
- ["Discord",T("Trace dans <code>#achat-boutique</code>, couleur selon le résultat.","Log in <code>#achat-boutique</code>, coloured by outcome.")]
-].map(([h,p])=>`<div class="st"><h3>${h}</h3><p>${p}</p></div>`).join('');
-$('guar').innerHTML=[
- [T("Aucun achat perdu","No lost purchase"),T("Une livraison échouée est retentée toutes les 30 min pendant 14 jours.","A failed delivery is retried every 30 min for 14 days.")],
- [T("Rien d'exécutable à distance","Nothing remotely executable"),T("Le bot n'envoie au jeu que des clés autorisées.","The bot only sends whitelisted keys to the game.")],
- [T("Java et Bedrock","Java and Bedrock"),T("Pseudos Bedrock gérés de bout en bout.","Bedrock names handled end to end.")]
-].map(([h,p])=>`<div><h3 style="font-size:16px">${h}</h3><p>${p}</p></div>`).join('');
+$('fl').innerHTML=[T("Site boutique","Shop website"),"Stripe","Bot",T("Pont WebSocket","WebSocket bridge"),T("Plugin en jeu","Game plugin"),"Discord"].map(x=>`<div class="st"><h3>${x}</h3></div>`).join('');
+$('guar').innerHTML=[T("Aucun achat perdu","No lost purchase"),T("Paiements vérifiés","Verified payments"),T("Java et Bedrock","Java and Bedrock")].map(x=>`<div><h3 style="font-size:16px">${x}</h3></div>`).join('');
 
 $('trio').innerHTML=[
- ["Twitch × Riot API",T("Bot de stream LoL","LoL stream bot"),T("Pour un streamer League of Legends : <code>!stats</code> et <code>!KDA</code> en direct dans le chat, et <code>!predi on</code> qui détecte le début de partie toutes les 15 s, ouvre une prédiction Twitch puis la règle sur le résultat.","For a League of Legends streamer: live <code>!stats</code> and <code>!KDA</code> in chat, and <code>!predi on</code>, which detects the game start every 15 s, opens a Twitch prediction and settles it on the result.")],
- ["discord.js × Riot × Twitch",T("Bot Discord d'un streamer","A streamer's Discord bot"),T("Un seul service en ligne 24 h/24 : tickets par boutons et formulaires, LoLdle quotidien remis à zéro à minuit, stats Riot, alerte de live Twitch, sanctions temporaires avec logs et DM.","One always-on service: tickets with buttons and forms, daily LoLdle reset at midnight, Riot stats, Twitch go-live alert, temp sanctions with logs and DMs.")],
- ["Riot API · Python · React","outdiff.lol",T("Un coach qui analyse les parties LoL et montre ce qui coûte des games. Son Discord rassemble avis, suggestions et clips, et le staff reçoit des alertes de santé du site et de la clé Riot, avec la marche à suivre.","A coach that analyses LoL games and shows what loses them. Its Discord gathers reviews, suggestions and clips, and staff get health alerts for the site and the Riot key, with the fix to apply.")]
+ ["Twitch × Riot API",T("Bot de stream LoL","LoL stream bot"),T("Stats en direct dans le chat, prédictions ouvertes et réglées toutes seules.","Live stats in chat, predictions opened and settled by themselves.")],
+ ["discord.js × Riot × Twitch",T("Bot Discord d'un streamer","A streamer's Discord bot"),T("Tickets, stats Riot, alertes de live et modération dans un seul bot.","Tickets, Riot stats, go-live alerts and moderation in one bot.")],
+ ["Riot API · Python · React","outdiff.lol",T("Un coach qui analyse les parties LoL et montre ce qui coûte des games.","A coach that analyses LoL games and shows what loses them.")]
 ].map(([t,h,p])=>`<div class="card"><span class="tag">${t}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const vote=(n,v)=>`<div class="vote"><div><span>${n}</span><span>${v} %</span></div><i style="--v:${v}%"></i></div>`;
 const bb=[
- ["Discord · /profil",T("Le profil complet d'un joueur","A player's full profile"),[T("Grade, temps de jeu, argent, votes et métiers","Rank, playtime, money, votes and jobs"),T("Classeur de cosmétiques dessiné par le bot","Cosmetics binder drawn by the bot"),T("Marche même si le joueur est hors ligne","Works even when the player is offline")],T("En service","In service"),
+ ["Discord · /profil",T("Le profil complet d'un joueur","A player's full profile"),T("Tout sur un joueur en une commande, même hors ligne.","Everything about a player in one command, even offline."),T("En service","In service"),
   `<div class="mini"><div class="t">PixelMira ▸ ${T("Cosmétiques","Cosmetics")}</div>${row(T("Grade","Rank"),"Legend")}${row(T("Temps de jeu","Playtime"),T("6 j 4 h","6 d 4 h"))}${row(T("Classeur","Binder"),"96 / 184")}<img class="px" src="images/collection-binder.png" alt="Binder / Classeur" loading="lazy"><div class="dbtns"><span class="db">◀</span><span class="db">5/5</span><span class="db">▶</span></div></div>`],
- [T("Plugin · Duels","Plugin · Duels"),T("Duels, classé et tournois","Duels, ranked and tournaments"),[T("1v1 et 2v2, kits personnalisés","1v1 and 2v2, custom kits"),T("Divisions, mises et paris en argent du jeu","Divisions, stakes and bets in game money"),T("Arènes réparées toutes seules après chaque match","Arenas repair themselves after each match")],T("En service","In service"),
+ [T("Plugin · Duels","Plugin · Duels"),T("Duels, classé et tournois","Duels, ranked and tournaments"),T("1v1, 2v2, divisions, paris et arènes qui se réparent.","1v1, 2v2, divisions, bets and self-repairing arenas."),T("En service","In service"),
   `<div class="mini"><div class="t">Orbit_Fox vs NorthCube</div>${row("Mode",T("Classé 1v1","Ranked 1v1"))}${row("Division",T("Or","Gold"))}${row(T("Arène","Arena"),"Jungle")}${row(T("Spectateurs","Spectators"),"12")}<div class="dbtns"><span class="db b">${T("Regarder","Watch")}</span></div></div>`],
- [T("Plugin + bot · Events","Plugin + bot · Events"),T("Des events qui se lancent tout seuls","Events that run themselves"),[T("Vote en jeu et sur Discord, une voix par joueur","Vote in game and on Discord, one vote per player"),T("Spleef, cache-cache, KOTH, labyrinthe, concours de build…","Spleef, hide-and-seek, KOTH, maze, build contest…"),T("Récompenses et résumé Discord automatiques","Automatic rewards and Discord recap")],T("En test","In testing"),
+ [T("Plugin + bot · Events","Plugin + bot · Events"),T("Des events qui se lancent tout seuls","Events that run themselves"),T("Les joueurs votent, le jeu se lance, Discord publie le résumé.","Players vote, the game starts, Discord posts the recap."),T("En test","In testing"),
   `<div class="mini"><div class="t">${T("Vote : samedi soir","Vote: Saturday night")}</div>${vote(T("Cache-cache","Hide-and-seek"),46)}${vote("Spleef",31)}${vote("KOTH",23)}<div class="dbtns"><span class="db b">${T("Voter","Vote")}</span><span class="db">${T("Calendrier","Calendar")}</span></div></div>`],
- ["TikTok LIVE · 3D",T("Un live auquel le chat joue","A live show the chat can play"),[T("Un pseudo dans le chat, le personnage arrive sur scène","Type a name in chat, the character walks on stage"),T("Courses, votes et boss","Races, votes and a boss fight"),T("Chaque skin validé avant d'apparaître","Every skin approved before it appears")],T("Prototype fonctionnel, pas encore utilisé en live","Working prototype, not yet used in a live show"),
+ ["TikTok LIVE · 3D",T("Un live auquel le chat joue","A live show the chat can play"),T("Un pseudo dans le chat, et le personnage entre en scène.","Type a name in chat and the character walks on stage."),T("Prototype","Prototype"),
   `<div class="mini pic"><img class="stage" src="images/tiktok-live-stage.jpg" alt="TikTok LIVE stage / Scène du live TikTok" loading="lazy"></div>`]
 ];
-const chk=l=>`<ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-$('bb').innerHTML=bb.map(([t,n,l,e,m])=>`<article class="mod"><div><span class="tag">${t}</span><h3>${n}</h3>${chk(l)}<span class="for">${e}</span></div>${m}</article>`).join('');
-$('cosm').innerHTML=`<div><span class="tag">${T("Plugin · Cosmétiques","Plugin · Cosmetics")}</span><h3>${T("Des cosmétiques 3D à collectionner","3D cosmetics to collect")}</h3><span class="for">${T("Première version en service, objets 3D en test","First version in service, 3D items in testing")}</span></div>${chk([T("Tenues, titres, auras et effets de kill","Outfits, titles, auras and kill effects"),T("Boosters, cartes à retourner et séries saisonnières","Boosters, cards to flip and seasonal series"),T("Les doublons s'échangent contre de nouveaux boosters","Duplicates trade in for new boosters")])}`;
+$('bb').innerHTML=bb.map(([t,n,l,e,m])=>`<article class="mod"><div><span class="tag">${t}</span><h3>${n}</h3><p>${l}</p><span class="for">${e}</span></div>${m}</article>`).join('');
+$('cosm').innerHTML=`<div><span class="tag">${T("Plugin · Cosmétiques","Plugin · Cosmetics")}</span><h3>${T("Des cosmétiques 3D à collectionner","3D cosmetics to collect")}</h3><span class="for">${T("Première version en service, objets 3D en test","First version in service, 3D items in testing")}</span></div><p>${T("Tenues, titres, auras et effets, à gagner dans des boosters et à ranger dans un classeur.","Outfits, titles, auras and effects, won in boosters and kept in a binder.")}</p>`;
 
 $('gal').innerHTML=[
  ["tickets.png",T("Panneau de tickets du bot streamer","The streamer bot's ticket panel")],
@@ -382,10 +349,10 @@ const offers=[
 ];
 $('offers').innerHTML=offers.map(([h,p,u,l,hi])=>`<div class="offer${hi?' hi':''}"><h3>${h}</h3><div class="price"><small>${T("dès ","from ")}</small>${p}<small>${u}</small></div><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('steps').innerHTML=[
- [T("Audit","Audit"),T("Je parcours votre serveur et liste ce qui freine votre staff et vos membres.","I go through your server and list what slows your staff and members down.")],
- [T("Maquette","Mock-up"),T("Les panneaux et commandes proposés, avant la moindre ligne de code.","Panels and commands proposed before any code is written.")],
- [T("Livraison","Delivery"),T("Mise en place sur votre serveur, testée avec votre équipe.","Set up on your server and tested with your team.")],
- [T("Suivi","Follow-up"),T("Documentation, passation au staff, évolutions si besoin.","Documentation, staff handover, changes when needed.")]
+ [T("Audit","Audit"),T("Je repère ce qui vous freine.","I find what slows you down.")],
+ [T("Maquette","Mock-up"),T("Vous voyez avant que je code.","You see it before I code.")],
+ [T("Livraison","Delivery"),T("Installée et testée avec vous.","Installed and tested with you.")],
+ [T("Suivi","Follow-up"),T("Documentation et évolutions.","Documentation and changes.")]
 ].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const gal=$('gal');
