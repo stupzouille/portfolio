@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>stup Discord portfolio</title>
-<meta name="claude:search" content="Portfolio of a developer who builds custom Discord bots and servers, in English with a French version. Dark indigo-to-purple page with lavender accents: a framed Discord bot panel, a comparison of all-in-one bots versus a custom bot, module cards with small Discord mock-ups (tickets, shop to game delivery, account linking, moderation, Twitch and League of Legends, giveaways), a Minecraft case study, a screenshot carousel, service offers and contact.">
+<title>stup | Discord bots, Minecraft plugins and live integrations</title>
+<meta name="description" content="Custom Discord bots, Minecraft plugins and TikTok LIVE or Twitch integrations, linked to your game and your shop. English and French, clients worldwide.">
+<meta property="og:title" content="stup | Discord bots, Minecraft plugins and live integrations">
+<meta property="og:description" content="Custom bots and plugins that link your community, your game and your stream.">
+<meta property="og:image" content="https://stupzouille.github.io/portfolio/images/tiktok-live-stage.jpg">
+<meta property="og:url" content="https://stupzouille.github.io/portfolio/">
+<meta name="claude:search" content="Portfolio of a developer who builds custom Discord bots and servers, in English with a French version. Dark indigo-to-purple page with lavender accents: a framed Discord bot panel, a comparison of all-in-one bots versus a custom bot, module cards with small Discord mock-ups (tickets, shop to game delivery, account linking, moderation, Twitch and League of Legends, giveaways), a Minecraft case study, Minecraft plugins and a TikTok LIVE stage, a screenshot carousel, service offers and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -131,8 +136,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offse
 .galnav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;font-size:18px}
 .galnav button:hover{background:var(--card2)}
 
+/* plugins and live */
+.shot{display:grid;gap:8px;height:250px;margin-bottom:16px}
+.shot.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shot img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#110f26}
+.shot.rows{grid-template-rows:1.15fr 1fr}
+.shot.rows img{object-fit:contain;padding:6px;image-rendering:pixelated}
+.shot .stage{object-position:50% 66%}
+.card .chk{color:var(--ink)}
+.state{display:block;font-size:13px;color:var(--mute);margin-top:12px}
+
 /* offers */
-.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .offer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .offer.hi{box-shadow:var(--glow);border-color:transparent}
 .price{font:800 30px Poppins,sans-serif;margin:10px 0 0;white-space:nowrap}
@@ -215,6 +230,12 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
   </div>
 </div></section>
 
+<section class="band glowbg" id="blockblock"><div class="wrap">
+  <h2><span class="fr">Au-delà du bot : <span class="r">plugins Minecraft et lives interactifs</span></span><span class="en">Beyond the bot: <span class="r">Minecraft plugins and interactive lives</span></span></h2>
+  <p class="lede"><span class="fr">Développés pour BlockBlock, le serveur Minecraft Java et Bedrock que je gère.</span><span class="en">Built for BlockBlock, the Java and Bedrock Minecraft server I run.</span></p>
+  <div class="trio" id="bb"></div>
+</div></section>
+
 <section class="band" id="riot" style="background:rgba(120,100,255,.04)"><div class="wrap">
   <h2><span class="fr">League of Legends et Twitch, <span class="r">branchés sur votre communauté</span></span><span class="en">League of Legends and Twitch, <span class="r">wired into your community</span></span></h2>
   <div class="trio" id="trio"></div>
@@ -224,7 +245,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 
 <section class="band" id="offres"><div class="wrap">
   <h2><span class="fr">Offres</span><span class="en">Services</span></h2>
-  <p class="lede"><span class="fr">Prix de départ indicatifs, devis précis après un premier échange.</span><span class="en">Indicative starting prices, exact quote after a first chat.</span></p>
+  <p class="lede"><span class="fr">Prix de départ indicatifs, devis précis après un premier échange. Je travaille à distance, avec des clients de tous pays.</span><span class="en">Indicative starting prices, exact quote after a first chat. I work remotely, with clients in any country.</span></p>
   <div class="offers" id="offers"></div>
   <div class="steps" id="steps"></div>
 </div></section>
@@ -241,7 +262,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
     <div class="row"><span class="fr">Langues</span><span class="en">Languages</span><b><span class="fr">Français, anglais</span><span class="en">French, English</span></b></div>
   </div>
 </div></section>
-<footer>© 2026 stup · <span class="fr">Bots et serveurs Discord sur mesure</span><span class="en">Custom Discord bots and servers</span></footer>
+<footer>© 2026 stup · <span class="fr">Bots Discord et plugins Minecraft sur mesure</span><span class="en">Custom Discord bots and Minecraft plugins</span></footer>
 
 <script>
 {
@@ -307,6 +328,13 @@ $('trio').innerHTML=[
  ["Riot API · Python · React","outdiff.lol",T("Un coach qui analyse les parties LoL et montre ce qui coûte des games. Son Discord rassemble avis, suggestions et clips, et le staff reçoit des alertes de santé du site et de la clé Riot, avec la marche à suivre.","A coach that analyses LoL games and shows what loses them. Its Discord gathers reviews, suggestions and clips, and staff get health alerts for the site and the Riot key, with the fix to apply.")]
 ].map(([t,h,p])=>`<div class="card"><span class="tag">${t}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 
+const bb=[
+ ['<div class="shot rows"><img src="images/player-list.png" alt="Player list / Liste des joueurs" loading="lazy"><img src="images/inventory.png" alt="Inventory / Inventaire" loading="lazy"></div>',"Discord × Minecraft",T("Le jeu visible sur Discord","The game, visible on Discord"),[T("Chat commun entre le jeu et Discord","One chat shared by the game and Discord"),T("Objets, inventaires et joueurs dessinés comme en jeu","Items, inventories and players drawn as in game"),T("Votes, classements et récap de la semaine","Votes, leaderboards and weekly recap")],T("En service. Pseudos fictifs sur ces images.","In service. Made-up names in these images.")],
+ ['<div class="shot two"><img src="images/cosmetic-dragon-wings.png" alt="Dragon wings / Ailes de dragon" loading="lazy"><img src="images/cosmetic-cape.png" alt="Cape" loading="lazy"></div>',"Java · Paper · Folia",T("Plugins de jeu sur mesure","Custom gameplay plugins"),[T("Duels, classement et tournois","Duels, ranked play and tournaments"),T("Cosmétiques en 3D à collectionner","Collectible 3D cosmetics"),T("Events votés par les joueurs","Events voted by the players")],T("Duels en service, cosmétiques 3D et events en test.","Duels in service, 3D cosmetics and events in testing.")],
+ ['<div class="shot"><img class="stage" src="images/tiktok-live-stage.jpg" alt="TikTok LIVE stage / Scène du live TikTok" loading="lazy"></div>',"TikTok LIVE · Node.js · 3D",T("Un live auquel le chat joue","A live show the chat can play"),[T("Un pseudo dans le chat, le personnage arrive sur scène","Type a name in chat, the character walks on stage"),T("Courses, votes et boss","Races, votes and a boss fight"),T("Chaque skin validé avant d'apparaître","Every skin approved before it appears")],T("Prototype fonctionnel, pas encore utilisé en live.","Working prototype, not yet used in a live show.")]
+];
+$('bb').innerHTML=bb.map(([s,t,h,l,e])=>`<div class="card">${s}<span class="tag">${t}</span><h3>${h}</h3><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul><span class="state">${e}</span></div>`).join('');
+
 $('gal').innerHTML=[
  ["tickets.png",T("Panneau de tickets du bot streamer","The streamer bot's ticket panel")],
  ["loldle.png",T("LoLdle quotidien : un salon créé par partie","Daily LoLdle: one channel created per game")],
@@ -318,7 +346,9 @@ $('gal').innerHTML=[
 const offers=[
  [T("Setup serveur","Server setup"),"60 €","",[T("Catégories et salons","Categories and channels"),T("Rôles et permissions","Roles and permissions"),T("Onboarding et règlement","Onboarding and rules")],0],
  [T("Bot sur mesure","Custom bot"),"150 €","",[T("Les modules qu'il vous faut","The modules you need"),T("À votre nom et vos couleurs","Your name and colours"),T("Hébergement et mise en ligne","Hosting and deployment")],1],
+ [T("Plugin Minecraft","Minecraft plugin"),"150 €","",[T("Paper ou Folia, votre version","Paper or Folia, your version"),T("Réglages modifiables par votre staff","Settings your staff can edit"),T("Guide d'installation","Install guide")],0],
  [T("Liaison jeu et boutique","Game link and shop"),"400 €","",[T("Paiement Stripe, livraison en jeu","Stripe payment, in-game delivery"),T("Comptes liés","Linked accounts"),T("Minecraft, API Riot, Twitch","Minecraft, Riot API, Twitch")],0],
+ [T("Live interactif","Interactive live"),"500 €","",[T("TikTok LIVE ou Twitch","TikTok LIVE or Twitch"),T("Relié à un jeu ou à une scène","Linked to a game or a scene"),T("Outils de modération","Moderation tools")],0],
  [T("Suivi","Maintenance"),"20 €",T(" / mois"," / month"),[T("Mises à jour et correctifs","Updates and fixes"),T("Nouvelles commandes","New commands"),T("Support prioritaire","Priority support")],0]
 ];
 $('offers').innerHTML=offers.map(([h,p,u,l,hi])=>`<div class="offer${hi?' hi':''}"><h3>${h}</h3><div class="price"><small>${T("dès ","from ")}</small>${p}<small>${u}</small></div><ul class="chk">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
